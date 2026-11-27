@@ -1,0 +1,11 @@
+{
+  "name": "horizon-iq-review",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.28.0"
+  }
+}

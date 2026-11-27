@@ -1,0 +1,85 @@
+name: Research radar updates
+
+on:
+  workflow_dispatch:
+    inputs:
+      research:
+        description: Research to run
+        type: choice
+        options:
+          - validate
+          - routes
+          - horizon
+          - both
+        default: validate
+        required: true
+  schedule:
+    - cron: '0 9 1 * *'
+    - cron: '0 9 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iq-research
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_IQ_RESEARCH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix scripts/horizon
+      - run: node --test spec/web-iq-radar-updater.test.js spec/monthly-radar-review.test.js spec/horizon-iq-review.test.js
+
+  routes:
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' && (inputs.research == 'routes' || inputs.research == 'both') ||
+      github.event_name == 'schedule' && github.event.schedule == '0 9 1 * *' && vars.ENABLE_IQ_RESEARCH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/monthly-radar-review.js
+        env:
+          WEBIQ_API_KEY: ${{ secrets.WEBIQ_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  horizon:
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' && (inputs.research == 'horizon' || inputs.research == 'both') ||
+      github.event_name == 'schedule' && github.event.schedule == '0 9 * * 1' && vars.ENABLE_IQ_RESEARCH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix scripts/horizon
+      - run: node scripts/horizon/review.js
+        env:
+          WEBIQ_API_KEY: ${{ secrets.WEBIQ_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
