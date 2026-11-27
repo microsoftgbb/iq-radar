@@ -15,6 +15,24 @@ const officialHosts = [
   'www.microsoft.com',
 ]
 
+function isOfficialUrl(value) {
+  if (
+    typeof value !== 'string' ||
+    value.length > 2048 ||
+    /["'<>\s]/.test(value) ||
+    [...value].some((char) => char.charCodeAt(0) < 32)
+  )
+    return false
+  try {
+    const url = new URL(value)
+    return (
+      url.protocol === 'https:' && officialHosts.includes(url.hostname) && !url.username && !url.password && !url.port
+    )
+  } catch {
+    return false
+  }
+}
+
 async function readJson(path) {
   return JSON.parse(await fs.readFile(path, 'utf8'))
 }
@@ -95,18 +113,8 @@ function propose(routes, evidence, updates) {
       }
     }
     const sourceSection = route.description.split('<strong>Sources:</strong>')[1]
-    const links = [...sourceSection.matchAll(/href="([^"]+)"/g)].map((match) => match[1])
-    if (
-      !links.length ||
-      links.some((link) => {
-        try {
-          const url = new URL(link)
-          return url.protocol !== 'https:' || !officialHosts.includes(url.hostname) || !urls.has(link)
-        } catch {
-          return true
-        }
-      })
-    ) {
+    const links = [...sourceSection.matchAll(/href="([^"]+)"/g)].map((match) => match[1].replace(/&amp;/g, '&'))
+    if (!links.length || links.some((link) => !isOfficialUrl(link) || !urls.has(link))) {
       throw new Error('Every cited source must be an official HTTPS URL returned by this search.')
     }
     if (
@@ -149,4 +157,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = { main, propose, search, validateDataset }
+module.exports = { isOfficialUrl, main, propose, search, validateDataset }

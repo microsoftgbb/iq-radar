@@ -11,6 +11,16 @@ const route = (quadrant, name = quadrant) => ({
   description: `<p><strong>Route:</strong> Example.</p><p><strong>Status:</strong> Preview.</p><p><strong>Prerequisites and caveats:</strong> Access required.</p><p><strong>Sources:</strong> <a href="${source}">Source</a></p>`,
 })
 const baseline = ['Work IQ', 'Web IQ', 'Fabric IQ', 'Foundry IQ'].map((quadrant) => route(quadrant))
+const modelRoute = (quadrant, name = quadrant) => ({
+  name,
+  quadrant,
+  ring: 'Preview',
+  isNew: 'TRUE',
+  route: 'Example.',
+  status: 'Preview.',
+  caveats: 'Access required.',
+  sourceIds: ['source-1'],
+})
 const env = {
   WEBIQ_API_KEY: 'web-key',
   AZURE_OPENAI_API_KEY: 'model-key',
@@ -46,7 +56,7 @@ function fakeFetch(updates) {
 }
 
 test('creates a monthly branch and review PR only after validating model proposals', async () => {
-  const added = route('Foundry IQ', 'New route')
+  const added = modelRoute('Foundry IQ', 'New route')
   const { calls, fetchImpl } = fakeFetch([added])
   await run(env, fetchImpl, new Date('2026-11-01T09:00:00Z'))
   const createRef = calls.find((call) => call.url.endsWith('/git/refs'))
@@ -54,7 +64,10 @@ test('creates a monthly branch and review PR only after validating model proposa
   const put = calls.find((call) => call.options.method === 'PUT')
   const payload = JSON.parse(put.options.body)
   assert.equal(payload.branch, 'iq-radar-review/2026-11')
-  assert.deepEqual(JSON.parse(Buffer.from(payload.content, 'base64').toString('utf8')), [...baseline, added])
+  const candidate = JSON.parse(Buffer.from(payload.content, 'base64').toString('utf8'))
+  assert.deepEqual(candidate.slice(0, -1), baseline)
+  assert.equal(candidate.at(-1).name, added.name)
+  assert.match(candidate.at(-1).description, /https:\/\/techcommunity\.microsoft\.com\/blog\/example/)
   assert.equal(calls.filter((call) => call.url === 'https://api.microsoft.ai/v3/search/web').length, 4)
   assert.equal(calls.filter((call) => call.url.endsWith('/pulls')).length, 1)
   assert.match(JSON.parse(calls.find((call) => call.url.endsWith('/pulls')).options.body).body, /radar data date/)
@@ -65,12 +78,9 @@ test('creates a monthly branch and review PR only after validating model proposa
 })
 
 test('does not publish unverified citations or create empty pull requests', async () => {
-  const bad = {
-    ...route('Foundry IQ', 'Bad'),
-    description: route('Foundry IQ').description.replace(source, 'https://example.com/'),
-  }
+  const bad = { ...modelRoute('Foundry IQ', 'Bad'), sourceIds: ['source-999'] }
   const badRun = fakeFetch([bad])
-  await assert.rejects(run(env, badRun.fetchImpl), /cited source/)
+  await assert.rejects(run(env, badRun.fetchImpl), /unrecognized source IDs/)
   assert.equal(
     badRun.calls.some((call) => call.url.endsWith('/git/refs')),
     false,
@@ -81,6 +91,16 @@ test('does not publish unverified citations or create empty pull requests', asyn
     emptyRun.calls.some((call) => call.url.endsWith('/git/refs')),
     false,
   )
+})
+
+test('escapes model text before constructing source-linked route descriptions', async () => {
+  const update = { ...modelRoute('Foundry IQ', 'New route'), route: '<script>bad</script>' }
+  const { calls, fetchImpl } = fakeFetch([update])
+  await run(env, fetchImpl, new Date('2026-11-01T09:00:00Z'))
+  const payload = JSON.parse(calls.find((call) => call.options.method === 'PUT').options.body)
+  const candidate = JSON.parse(Buffer.from(payload.content, 'base64').toString('utf8'))
+  assert.match(candidate.at(-1).description, /&lt;script&gt;bad&lt;\/script&gt;/)
+  assert.doesNotMatch(candidate.at(-1).description, /<script>/)
 })
 
 test('rejects unsafe model endpoints and missing credentials before network access', async () => {

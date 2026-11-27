@@ -42,7 +42,11 @@ function parseResult(result) {
 function recordId(value) {
   if (typeof value === 'number' && (!Number.isSafeInteger(value) || value < 0))
     throw new Error('MRC returned an invalid item ID.')
-  if (!['number', 'string'].includes(typeof value) || !/^\d+$/.test(String(value))) {
+  if (
+    !['number', 'string'].includes(typeof value) ||
+    String(value).length > 256 ||
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(String(value))
+  ) {
     throw new Error('MRC returned an invalid item ID.')
   }
   return String(value)
@@ -144,4 +148,4 @@ async function discover({ webKey, since, fetchImpl = fetch, client: injectedClie
   }
 }
 
-module.exports = { discover, enumerate, parseResult }
+module.exports = { discover, enumerate, parseResult, recordId }

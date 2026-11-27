@@ -39,7 +39,7 @@ reviewed backfill; do not skip the gap by resetting the checkpoint.
 
 The model sees evidence as untrusted input and proposes additions or updates
 with exact quotations from an official Web IQ result or an MRC record.
-MRC citations identify the record and link to Microsoft's MRC access guide,
+MRC citations identify the record (Azure update IDs may be slugs) and link to Microsoft's MRC access guide,
 not a fabricated record URL. Deterministic checks reject invalid schema,
 unapproved URLs, uncited or unsupported status wording, some contradictory MRC
 statuses, future dates, and duplicate IDs. They cannot reliably match features

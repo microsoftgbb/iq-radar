@@ -76,6 +76,23 @@ test('rejects unsupported citations, malformed routes, duplicate updates and mis
   assert.throws(() => propose(original, evidence, [{ ...original[1], ring: 'Announced' }]), /coming soon/)
 })
 
+test('validates escaped source URLs against exact official search results', () => {
+  const url = `${source}?view=one&lang=en`
+  const item = {
+    ...entry('Web IQ'),
+    description: entry('Web IQ').description.replace(source, url.replace('&', '&amp;')),
+  }
+  assert.equal(propose(baseline(), { query: 'example', webResults: [{ url }] }, [item])[1].name, 'Web IQ')
+  const unsafe = 'https://user@learn.microsoft.com/en-us/example'
+  assert.throws(
+    () =>
+      propose(baseline(), { query: 'example', webResults: [{ url: unsafe }] }, [
+        { ...entry('Web IQ'), description: entry('Web IQ').description.replace(source, unsafe) },
+      ]),
+    /cited source/,
+  )
+})
+
 test('candidate output cannot overwrite an existing file or the curated dataset', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'iq-radar-'))
   try {

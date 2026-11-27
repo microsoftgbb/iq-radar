@@ -69,6 +69,9 @@ opens a GitHub pull request. Search passages and model output are untrusted:
 the checks do not verify factual accuracy, and the pull request must be reviewed
 against the cited original sources before merging. If there are no updates,
 the job creates no pull request.
+The model selects source IDs from the official Web IQ results; the job builds
+the links itself and rejects unknown IDs. This prevents invented citation URLs,
+but does not prove that a cited source supports the proposed route or status.
 
 Before enabling it:
 

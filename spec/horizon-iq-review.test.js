@@ -278,6 +278,36 @@ test('enumerates all pages and inspects full body-only IQ mentions', async () =>
   assert.equal(calls.filter((call) => call.name === 'list').length, 2)
 })
 
+test('enumerates and cites Azure slug IDs without accepting malformed IDs', async () => {
+  const slug = 'fabric-iq-preview-release'
+  const client = {
+    async callTool({ name, arguments: args }) {
+      const data =
+        name === 'list'
+          ? { items: [{ id: slug }], offset: 0, hasMore: false, totalCount: 1 }
+          : { id: args.id, title: 'Fabric IQ', description: 'Fabric IQ is in preview.', status: 'In preview' }
+      return { content: [{ type: 'text', text: JSON.stringify(data) }] }
+    },
+  }
+  const result = await enumerate(client, 'list', 'detail', '2026-11-01')
+  assert.equal(result.records[0].id, slug)
+  const data = { ...evidence, azure: result }
+  const update = {
+    ...proposal,
+    ring: 'Preview',
+    citationUrl: 'https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide',
+    quote: 'In preview',
+    mrcSource: 'azure',
+    mrcId: slug,
+  }
+  assert.equal(applyProposals(baseline, data, [update], '2026-11-26').accepted.length, 1)
+  assert.throws(
+    () => applyProposals(baseline, data, [{ ...update, mrcId: '../bad' }], '2026-11-26'),
+    /invalid item ID/i,
+  )
+  assert.throws(() => applyProposals(baseline, data, [{ ...update, mrcSource: 'm365' }], '2026-11-26'), /Invalid MRC/)
+})
+
 test('fails closed on truncated pagination or missing full records', async () => {
   const client = {
     callTool: async () => ({
