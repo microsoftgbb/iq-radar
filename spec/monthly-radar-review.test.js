@@ -59,6 +59,9 @@ test('creates a monthly branch and review PR only after validating model proposa
   assert.equal(calls.filter((call) => call.url.endsWith('/pulls')).length, 1)
   assert.match(JSON.parse(calls.find((call) => call.url.endsWith('/pulls')).options.body).body, /radar data date/)
   assert.equal(calls.find((call) => call.url.includes('/openai/v1/')).options.redirect, 'error')
+  const modelRequest = JSON.parse(calls.find((call) => call.url.includes('/openai/v1/')).options.body)
+  assert.equal(modelRequest.response_format.type, 'json_schema')
+  assert.deepEqual(modelRequest.response_format.json_schema.schema.required, ['updates'])
 })
 
 test('does not publish unverified citations or create empty pull requests', async () => {

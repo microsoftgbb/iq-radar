@@ -114,7 +114,35 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date()) {
       headers: authHeaders,
       body: JSON.stringify({
         model,
-        response_format: { type: 'json_object' },
+        response_format: {
+          type: 'json_schema',
+          json_schema: {
+            name: 'radar_updates',
+            strict: true,
+            schema: {
+              type: 'object',
+              additionalProperties: false,
+              required: ['updates'],
+              properties: {
+                updates: {
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    additionalProperties: false,
+                    required: ['name', 'ring', 'quadrant', 'isNew', 'description'],
+                    properties: {
+                      name: { type: 'string' },
+                      ring: { type: 'string', enum: ['Native GA', 'Configured', 'Preview', 'Announced'] },
+                      quadrant: { type: 'string', enum: ['Work IQ', 'Web IQ', 'Fabric IQ', 'Foundry IQ'] },
+                      isNew: { type: 'string', enum: ['TRUE', 'FALSE'] },
+                      description: { type: 'string' },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
         messages: [
           {
             role: 'system',

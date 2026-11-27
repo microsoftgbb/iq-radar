@@ -77,7 +77,7 @@ Before enabling it:
    variables `AZURE_CLIENT_ID` and `AZURE_TENANT_ID` for an Entra identity with
    GitHub Actions OIDC trust and resource-scoped model-inference access. The
    workflow uses Azure CLI authentication; it does not store a model key. The
-   model must support JSON-object chat completions. Never commit credentials.
+   model must support structured-output JSON schema chat completions. Never commit credentials.
    Local runs may instead supply `AZURE_OPENAI_API_KEY`; set
    `AZURE_OPENAI_AUTH=azure-cli` to use an existing Azure CLI login.
 2. Allow GitHub Actions to create pull requests and configure branch protection
