@@ -36,6 +36,9 @@ If pagination exceeds the bounded 1,000 records per source, or any required
 source, detail, model or GitHub request fails, the run fails without advancing
 the checkpoint. An outage longer than the bounded window needs a separately
 reviewed backfill; do not skip the gap by resetting the checkpoint.
+Model HTTP 429 responses are retried twice with bounded delays; persistent
+throttling still fails the run. The job reports model input size without
+logging evidence or credentials.
 
 The model sees evidence as untrusted input and proposes additions or updates
 with exact quotations from an official Web IQ result or an MRC record.

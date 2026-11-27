@@ -1,7 +1,7 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { enumerate } = require('../scripts/horizon/discovery')
-const { applyProposals, researchReport, run } = require('../scripts/horizon/review')
+const { applyProposals, researchReport, requestModelJson, run } = require('../scripts/horizon/review')
 const { validateDataset, toBlips } = require('../src/util/horizonData')
 const baseline = require('../src/horizon-iq-radar.json')
 
@@ -40,6 +40,45 @@ const env = {
 const sha = 'a'.repeat(40)
 const ok = (data) => ({ ok: true, status: 200, json: async () => data })
 const missing = () => ({ ok: false, status: 404 })
+
+test('retries model throttling within a bounded limit and fails other errors immediately', async () => {
+  const waits = []
+  let calls = 0
+  const throttled = { ok: false, status: 429, headers: { get: () => '2' } }
+  const result = await requestModelJson(
+    'https://example.openai.azure.com',
+    {},
+    async () => (++calls === 1 ? throttled : ok({ result: 'ok' })),
+    async (ms) => waits.push(ms),
+  )
+  assert.deepEqual(result, { result: 'ok' })
+  assert.deepEqual(waits, [2000])
+  calls = 0
+  await assert.rejects(
+    requestModelJson(
+      'https://example.openai.azure.com',
+      {},
+      async () => {
+        calls++
+        return throttled
+      },
+      async () => {},
+    ),
+    /HTTP 429/,
+  )
+  assert.equal(calls, 3)
+  await assert.rejects(
+    requestModelJson(
+      'https://example.openai.azure.com',
+      {},
+      async () => ({ ok: false, status: 401 }),
+      async () => {
+        throw new Error('unexpected retry')
+      },
+    ),
+    /HTTP 401/,
+  )
+})
 
 test('validates baseline and escapes feature text and links at rendering boundary', () => {
   validateDataset(baseline)

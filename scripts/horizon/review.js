@@ -354,6 +354,25 @@ async function requestJson(url, options, fetchImpl, allow404 = false) {
   return response.json()
 }
 
+async function requestModelJson(
+  url,
+  options,
+  fetchImpl,
+  wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const response = await fetchImpl(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(60000) })
+    if (response.ok) return response.json()
+    if (response.status !== 429 || attempt === 2) {
+      throw new Error(`Request to ${new URL(url).hostname} failed with HTTP ${response.status}.`)
+    }
+    const seconds = Number(response.headers?.get('retry-after'))
+    const delay = Number.isFinite(seconds) && seconds > 0 ? Math.min(seconds, 60) : 5 * (attempt + 1)
+    console.log(`Model rate-limited; retrying in ${delay} seconds.`)
+    await wait(delay * 1000)
+  }
+}
+
 async function readCheckpoint(github) {
   const ref = await github(`/git/ref/heads/${checkpointBranch}`, 'GET', undefined, true)
   if (!ref) return null
@@ -450,7 +469,8 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date(), disco
   console.log(
     `Discovery since ${since}: ${evidence.azure.scanned} Azure records, ${evidence.m365.scanned} Microsoft 365 records, ${evidence.webResults.length} official Web IQ results.`,
   )
-  const completion = await requestJson(
+  console.log(`Model input size: ${Buffer.byteLength(JSON.stringify({ today, dataset, evidence }))} bytes.`)
+  const completion = await requestModelJson(
     modelUrl,
     {
       method: 'POST',
@@ -545,4 +565,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = { applyProposals, researchReport, run }
+module.exports = { applyProposals, researchReport, requestModelJson, run }
