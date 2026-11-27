@@ -1,6 +1,6 @@
 const crypto = require('node:crypto')
 const { discover } = require('./discovery')
-const { modelEndpoint } = require('../monthly-radar-review')
+const { modelEndpoint, modelHeaders } = require('../monthly-radar-review')
 const { validateDataset, isOfficialUrl, quadrants, rings } = require('../../src/util/horizonData')
 
 const datasetPath = 'src/horizon-iq-radar.json'
@@ -383,9 +383,9 @@ async function saveCheckpoint(github, previous, baseSha, now) {
 
 async function run(env = process.env, fetchImpl = fetch, now = new Date(), discoverImpl = discover) {
   const webKey = required(env, 'WEBIQ_API_KEY')
-  const modelKey = required(env, 'AZURE_OPENAI_API_KEY')
   const model = required(env, 'AZURE_OPENAI_DEPLOYMENT')
   const modelUrl = modelEndpoint(required(env, 'AZURE_OPENAI_ENDPOINT'))
+  const authHeaders = modelHeaders(env)
   const githubToken = required(env, 'GITHUB_TOKEN')
   const repository = required(env, 'GITHUB_REPOSITORY')
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) throw new Error('Invalid GITHUB_REPOSITORY.')
@@ -452,7 +452,7 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date(), disco
     modelUrl,
     {
       method: 'POST',
-      headers: { 'api-key': modelKey, 'content-type': 'application/json' },
+      headers: authHeaders,
       body: JSON.stringify({
         model,
         response_format: { type: 'json_object' },

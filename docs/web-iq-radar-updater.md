@@ -73,9 +73,13 @@ the job creates no pull request.
 Before enabling it:
 
 1. Provide Actions secrets `WEBIQ_API_KEY`, `AZURE_OPENAI_ENDPOINT` (the
-   resource HTTPS origin), `AZURE_OPENAI_DEPLOYMENT`, and
-   `AZURE_OPENAI_API_KEY`. The model must support JSON-object chat completions.
-   Never commit credentials or place their values in shell history.
+   resource HTTPS origin), and `AZURE_OPENAI_DEPLOYMENT`. Configure repository
+   variables `AZURE_CLIENT_ID` and `AZURE_TENANT_ID` for an Entra identity with
+   GitHub Actions OIDC trust and resource-scoped model-inference access. The
+   workflow uses Azure CLI authentication; it does not store a model key. The
+   model must support JSON-object chat completions. Never commit credentials.
+   Local runs may instead supply `AZURE_OPENAI_API_KEY`; set
+   `AZURE_OPENAI_AUTH=azure-cli` to use an existing Azure CLI login.
 2. Allow GitHub Actions to create pull requests and configure branch protection
    or rulesets requiring human approval.
 3. Run the workflow manually with `routes`, review its logs and proposed PR,

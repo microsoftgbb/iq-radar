@@ -1,4 +1,5 @@
 const { search, propose, validateDataset } = require('./web-iq-radar')
+const { execFileSync } = require('node:child_process')
 
 const queries = [
   'Microsoft Work IQ integration availability preview announcement',
@@ -30,6 +31,38 @@ function modelEndpoint(value) {
   return `${url.origin}/openai/v1/chat/completions`
 }
 
+function modelHeaders(
+  env,
+  getToken = () =>
+    execFileSync(
+      'az',
+      [
+        'account',
+        'get-access-token',
+        '--resource',
+        'https://cognitiveservices.azure.com/',
+        '--query',
+        'accessToken',
+        '-o',
+        'tsv',
+      ],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    ),
+) {
+  const auth = env.AZURE_OPENAI_AUTH || 'api-key'
+  if (auth === 'api-key')
+    return { 'api-key': required(env, 'AZURE_OPENAI_API_KEY'), 'content-type': 'application/json' }
+  if (auth !== 'azure-cli') throw new Error('AZURE_OPENAI_AUTH must be api-key or azure-cli.')
+  let token
+  try {
+    token = getToken().trim()
+  } catch {
+    throw new Error('Could not obtain an Azure model access token. Check Azure CLI authentication.')
+  }
+  if (!token) throw new Error('Azure CLI returned an empty model access token.')
+  return { Authorization: `Bearer ${token}`, 'content-type': 'application/json' }
+}
+
 async function requestJson(url, options, fetchImpl) {
   const response = await fetchImpl(url, {
     ...options,
@@ -42,9 +75,9 @@ async function requestJson(url, options, fetchImpl) {
 
 async function run(env = process.env, fetchImpl = fetch, now = new Date()) {
   const webKey = required(env, 'WEBIQ_API_KEY')
-  const modelKey = required(env, 'AZURE_OPENAI_API_KEY')
   const model = required(env, 'AZURE_OPENAI_DEPLOYMENT')
   const modelUrl = modelEndpoint(required(env, 'AZURE_OPENAI_ENDPOINT'))
+  const authHeaders = modelHeaders(env)
   const githubToken = required(env, 'GITHUB_TOKEN')
   const repository = required(env, 'GITHUB_REPOSITORY')
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
@@ -78,7 +111,7 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date()) {
     modelUrl,
     {
       method: 'POST',
-      headers: { 'api-key': modelKey, 'content-type': 'application/json' },
+      headers: authHeaders,
       body: JSON.stringify({
         model,
         response_format: { type: 'json_object' },
@@ -133,4 +166,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = { modelEndpoint, run }
+module.exports = { modelEndpoint, modelHeaders, run }

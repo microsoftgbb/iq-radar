@@ -1,6 +1,6 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
-const { run, modelEndpoint } = require('../scripts/monthly-radar-review')
+const { run, modelEndpoint, modelHeaders } = require('../scripts/monthly-radar-review')
 
 const source = 'https://techcommunity.microsoft.com/blog/example'
 const route = (quadrant, name = quadrant) => ({
@@ -90,4 +90,25 @@ test('rejects unsafe model endpoints and missing credentials before network acce
     }),
     /WEBIQ_API_KEY/,
   )
+})
+
+test('model authentication selects one credential and fails closed', () => {
+  assert.deepEqual(modelHeaders(env), { 'api-key': 'model-key', 'content-type': 'application/json' })
+  assert.deepEqual(
+    modelHeaders({ AZURE_OPENAI_AUTH: 'azure-cli' }, () => ' token \n'),
+    {
+      Authorization: 'Bearer token',
+      'content-type': 'application/json',
+    },
+  )
+  assert.throws(() => modelHeaders({ AZURE_OPENAI_AUTH: 'azure-cli' }, () => ' '), /empty model access token/)
+  assert.throws(
+    () =>
+      modelHeaders({ AZURE_OPENAI_AUTH: 'azure-cli' }, () => {
+        throw new Error('sensitive diagnostic')
+      }),
+    (error) => /Could not obtain/.test(error.message) && !error.message.includes('sensitive diagnostic'),
+  )
+  assert.throws(() => modelHeaders({ AZURE_OPENAI_AUTH: 'invalid' }), /must be api-key or azure-cli/)
+  assert.throws(() => modelHeaders({}), /AZURE_OPENAI_API_KEY/)
 })

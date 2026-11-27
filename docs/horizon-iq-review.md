@@ -94,10 +94,14 @@ packages through the Microsoft package feed proxy.
 Before enabling scheduled runs:
 
 1. Provide repository Actions secrets `WEBIQ_API_KEY`,
-   `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, and
-   `AZURE_OPENAI_API_KEY`. The endpoint must be the Azure OpenAI or Foundry
-   HTTPS resource origin, and the model must support JSON-object chat
-   completions. MRC requires no authentication, but Microsoft API terms apply.
+   `AZURE_OPENAI_ENDPOINT`, and `AZURE_OPENAI_DEPLOYMENT`. Configure repository
+   variables `AZURE_CLIENT_ID` and `AZURE_TENANT_ID` for an Entra identity with
+   GitHub Actions OIDC trust and resource-scoped model-inference access. The
+   workflow uses Azure CLI authentication, not a stored model key. The endpoint
+   must be the Azure OpenAI or Foundry HTTPS resource origin, and the model must
+   support JSON-object chat completions. Local runs may instead provide
+   `AZURE_OPENAI_API_KEY`, or use `AZURE_OPENAI_AUTH=azure-cli` with an existing
+   Azure CLI login. MRC requires no authentication, but Microsoft API terms apply.
 2. Allow GitHub Actions to create pull requests in repository settings, and
    configure branch protection or rulesets requiring human approval.
 3. Run the workflow manually with `horizon`, inspect its logs and PR, and verify
