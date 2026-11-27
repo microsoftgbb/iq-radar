@@ -1,0 +1,748 @@
+{
+  "schemaVersion": 1,
+  "lastReviewed": "2026-11-26",
+  "features": [
+    {
+      "id": "work-iq-copilot-studio",
+      "name": "Work IQ in Copilot Studio",
+      "iq": "Work IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Work IQ supplies workplace context and actions to agents using the Microsoft Copilot harness.",
+      "caveats": "Added by default to new Microsoft Copilot-harness agents. Workloads can be scoped; the Business apps workload is separately in preview. Copilot Credits and permissions apply.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "work-iq-copilot-studio-doc",
+          "title": "Work IQ in Microsoft Copilot Studio",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq",
+          "updated": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "id": "work-iq-business-apps",
+      "name": "Business Applications in Work IQ",
+      "iq": "Work IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Supported model-driven business applications can provide business data and app context through Work IQ MCP.",
+      "caveats": "Power Apps documents MCP access as GA; Cowork is public preview and Dynamics 365 ERP has separate preview limitations. Copilot Studio documentation separately labels its Business apps workload preview. Verify the specific experience; existing permissions apply.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "work-iq-business-apps-use-doc",
+          "title": "Use Business Applications in Work IQ",
+          "url": "https://learn.microsoft.com/en-us/power-apps/user/use-business-apps-work-iq",
+          "updated": "2026-11-17"
+        },
+        {
+          "id": "work-iq-business-apps-overview-doc",
+          "title": "Business Applications in Work IQ",
+          "url": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/business-applications-work-iq",
+          "updated": "2026-11-17"
+        },
+        {
+          "id": "work-iq-copilot-studio-doc",
+          "title": "Work IQ in Microsoft Copilot Studio",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq",
+          "updated": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "id": "work-iq-business-apps-cowork",
+      "name": "Business Applications in Cowork",
+      "iq": "Work IQ",
+      "ring": "Public Preview",
+      "summary": "Cowork can access supported Business Applications in Work IQ.",
+      "caveats": "Power Apps documents Cowork access as public preview, distinct from generally available MCP access. Existing app permissions apply.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "work-iq-business-apps-use-doc",
+          "title": "Use Business Applications in Work IQ",
+          "url": "https://learn.microsoft.com/en-us/power-apps/user/use-business-apps-work-iq",
+          "updated": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-grounding",
+      "name": "Web IQ grounding",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Web IQ provides public web information and structured knowledge for grounding agents.",
+      "caveats": "Microsoft announced broad availability to Azure customers. Individual sources and capabilities can have different availability and pricing.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-broad-availability",
+          "title": "Web IQ is now broadly available",
+          "url": "https://blogs.bing.com/webiq/2026/11/web-iq-is-now-broadly-available-build-better-agents-that-keep-up-with-the-world/",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-auto",
+      "name": "Web IQ Auto",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Web IQ Auto orchestrates retrieval across web and specialized sources in one call.",
+      "caveats": "Microsoft describes Auto as the default Web IQ experience. Individual sources such as Commerce can have a different availability status.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-broad-availability",
+          "title": "Web IQ is now broadly available",
+          "url": "https://blogs.bing.com/webiq/2026/11/web-iq-is-now-broadly-available-build-better-agents-that-keep-up-with-the-world/",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-commerce",
+      "name": "Web IQ Commerce",
+      "iq": "Web IQ",
+      "ring": "Private Preview",
+      "summary": "Commerce provides product offer retrieval and ranking for agentic shopping experiences.",
+      "caveats": "Microsoft identifies Commerce as a private preview; access is limited and should be confirmed with Microsoft.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-broad-availability",
+          "title": "Web IQ is now broadly available",
+          "url": "https://blogs.bing.com/webiq/2026/11/web-iq-is-now-broadly-available-build-better-agents-that-keep-up-with-the-world/",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "fabric-data-agent",
+      "name": "Fabric data agent",
+      "iq": "Fabric IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Fabric data agents answer natural-language questions about data stored in OneLake.",
+      "caveats": "A supported paid capacity, tenant settings and access to a supported data source are required. Individual integrations may have different availability.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-data-agent-doc",
+          "title": "Fabric data agent creation",
+          "url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent",
+          "updated": "2026-05-11"
+        }
+      ]
+    },
+    {
+      "id": "fabric-app-data-agent-embedding",
+      "name": "Data agents embedded in Fabric apps",
+      "iq": "Fabric IQ",
+      "ring": "Announced",
+      "summary": "Embedding Fabric data agents in Fabric apps has been announced for a future preview.",
+      "caveats": "Coming soon, not currently represented as available. This is separate from generally available Fabric apps and preview semantic-model conversations.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-ecosystem-announcement",
+          "title": "Bringing trusted Fabric IQ context to wherever people and agents work",
+          "url": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/bringing-trusted-fabric-iq-context-to-wherever-people-and-agents-work/5423049",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-packaged-plugins",
+      "name": "Fabric IQ packaged plugins",
+      "iq": "Fabric IQ",
+      "ring": "Announced",
+      "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude have been announced for a future preview.",
+      "caveats": "Coming soon, not currently represented as available. These packaged plugins are distinct from custom MCP connections and do not imply that all assistant queries use Fabric IQ.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-ecosystem-announcement",
+          "title": "Bringing trusted Fabric IQ context to wherever people and agents work",
+          "url": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/bringing-trusted-fabric-iq-context-to-wherever-people-and-agents-work/5423049",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-retrieve-api",
+      "name": "Agentic retrieval REST API",
+      "iq": "Foundry IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "The stable Foundry IQ retrieve API queries a knowledge base for agentic retrieval.",
+      "caveats": "The 2026-10-01 REST contract is stable. Preview API versions, fields and individual knowledge sources can have different availability; a knowledge base and query permissions are required.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-retrieve-doc",
+          "title": "Query a knowledge base via API or MCP",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve",
+          "updated": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-fabric-ontology-source",
+      "name": "Fabric Ontology knowledge source",
+      "iq": "Foundry IQ",
+      "ring": "Public Preview",
+      "summary": "Foundry IQ can query a remote Fabric ontology as a live knowledge source.",
+      "caveats": "Public preview requires a Fabric ontology and workspace, the same Microsoft Entra tenant, and delegated user authentication. This is query-time retrieval, not uploading an ontology to build a knowledge graph.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-fabric-ontology-doc",
+          "title": "Create a Fabric Ontology knowledge source",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-fabric-ontology",
+          "updated": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-work-iq-source",
+      "name": "Work IQ knowledge source",
+      "iq": "Foundry IQ",
+      "ring": "Public Preview",
+      "summary": "A Work IQ knowledge source queries live workplace data from a Foundry IQ knowledge base.",
+      "caveats": "Public preview requires tenant enablement, billing and delegated user authentication. The source can also invoke Work IQ actions; check the source-specific permissions and documentation.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-work-iq-source-doc",
+          "title": "Create a Work IQ knowledge source",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-work-iq",
+          "updated": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "work-iq-agent-apis",
+      "name": "Work IQ agent APIs",
+      "iq": "Work IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "REST, A2A and remote MCP endpoints give agents access to workplace context and actions.",
+      "caveats": "Microsoft announced GA for the endpoints. Tenant enablement, authentication, user permissions and usage-based billing apply; individual tools and integrations can have different availability.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "work-iq-apis-announcement",
+          "title": "Work IQ production-ready intelligence for every agent (announcement)",
+          "url": "https://devblogs.microsoft.com/microsoft365dev/work-iq-production-ready-intelligence-for-every-agent/",
+          "published": "2026-06-02"
+        }
+      ]
+    },
+    {
+      "id": "work-iq-business-apps-foundry",
+      "name": "Business Applications in Foundry",
+      "iq": "Work IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Foundry developers can connect supported business application data and skills to agents.",
+      "caveats": "The GA announcement covers supported business-app scenarios. Dynamics 365 ERP has separate public preview limitations, and tenant settings and user permissions apply.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "work-iq-business-apps-ga",
+          "title": "Business Applications in Work IQ general availability (announcement)",
+          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/",
+          "published": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "id": "work-iq-erp",
+      "name": "Dynamics 365 ERP in Work IQ",
+      "iq": "Work IQ",
+      "ring": "Public Preview",
+      "summary": "Supported finance and operations data can be used in Business Applications in Work IQ.",
+      "caveats": "The Business Applications announcement explicitly identifies Dynamics 365 ERP as public preview. A broader Azure announcement describes ERP as GA; verify the exact scenario before relying on its status.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "work-iq-business-apps-ga",
+          "title": "Business Applications in Work IQ general availability (announcement)",
+          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/",
+          "published": "2026-11-18"
+        },
+        {
+          "id": "microsoft-iq-ignite",
+          "title": "Introducing Microsoft IQ (announcement)",
+          "url": "https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-auto-advanced",
+      "name": "Web IQ Auto Advanced",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Auto Advanced performs additional retrieval passes for complex questions.",
+      "caveats": "The Auto API is GA for Web IQ AppIDs; access and result content depend on the account and its configuration.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-auto-api",
+          "title": "Auto REST API reference",
+          "url": "https://learn.microsoft.com/en-us/web-iq/reference/auto",
+          "updated": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-weather",
+      "name": "Web IQ Weather",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Auto provides weather conditions, forecasts and warnings as structured evidence.",
+      "caveats": "The GA announcement identifies Weather through Auto; coverage varies by location.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-ignite",
+          "title": "What's new with Web IQ at Ignite 2026 (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-places",
+      "name": "Web IQ Places",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Places returns structured information about businesses, landmarks and other locations.",
+      "caveats": "Available information and coverage vary by place and market.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-places-doc",
+          "title": "Places REST API reference",
+          "url": "https://learn.microsoft.com/en-us/web-iq/reference/places",
+          "updated": "2026-11-17"
+        },
+        {
+          "id": "web-iq-ignite",
+          "title": "What's new with Web IQ at Ignite 2026 (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-search-and-browse",
+      "name": "Web IQ search and Browse",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Web, News, Images, Videos and Browse provide current public content for grounding.",
+      "caveats": "Account permissions and individual endpoint access apply; this does not imply other assistants use Web IQ for every search.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-ignite",
+          "title": "What's new with Web IQ at Ignite 2026 (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-scopes-web-news",
+      "name": "Web IQ Scopes for Web and News",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Named source lists include or exclude web domains and pages from retrieval.",
+      "caveats": "GA applies to Web and News. Scopes on Auto are separately described as preview and filter only its Web and News results.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-scopes-doc",
+          "title": "Scopes REST API reference",
+          "url": "https://learn.microsoft.com/en-us/web-iq/reference/scopes",
+          "updated": "2026-11-17"
+        },
+        {
+          "id": "web-iq-ignite",
+          "title": "What's new with Web IQ at Ignite 2026 (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-health",
+      "name": "Web IQ health-aware ranking",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Health-aware ranking prioritizes credible sources for health information questions.",
+      "caveats": "Not intended for individualized medical advice, diagnosis or clinical decision support. Microsoft says protected health information should not be included in queries.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-ignite",
+          "title": "What's new with Web IQ at Ignite 2026 (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-foundry-web-search",
+      "name": "Web IQ search in Foundry prompt agents",
+      "iq": "Web IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Foundry prompt agents can ground answers using Web IQ-powered Web Search.",
+      "caveats": "The announcement identifies GA for prompt agents; the Web IQ update for Toolboxes is coming soon.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-ignite-announcement",
+          "title": "What's new in Microsoft Foundry at Ignite 2026 (announcement)",
+          "url": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/",
+          "published": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-copilot-chat",
+      "name": "Power BI data in Copilot Chat",
+      "iq": "Fabric IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Microsoft 365 Copilot Chat answers questions using permitted Power BI reports and semantic models.",
+      "caveats": "User permissions and supported capacity and licensing apply; this is separate from attaching a Fabric data agent.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-copilot-chat-doc",
+          "title": "Fabric IQ in Microsoft 365 Copilot Chat",
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/microsoft-365-copilot-overview",
+          "updated": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-cowork",
+      "name": "Fabric IQ in Cowork",
+      "iq": "Fabric IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "The Fabric IQ plugin grounds Cowork tasks in Power BI reports and their semantic models.",
+      "caveats": "Supported report access, permissions, licensing and Cowork billing apply. It does not imply direct access to every Fabric item.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-cowork-doc",
+          "title": "Fabric IQ in Copilot Cowork",
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/cowork-overview",
+          "updated": "2026-10-08"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-power-bi-mcp",
+      "name": "Fabric IQ MCP for Power BI",
+      "iq": "Fabric IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Configured MCP clients can discover and query permitted Power BI content.",
+      "caveats": "The integrations overview identifies this MCP server as GA. Clients require configuration and appropriate access; ontology-specific integrations have separate statuses.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-integrations-doc",
+          "title": "Fabric IQ integrations overview",
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/overview",
+          "updated": "2026-11-25"
+        },
+        {
+          "id": "fabric-iq-mcp-doc",
+          "title": "Get started with the Fabric IQ MCP server",
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp",
+          "updated": "2026-11-10"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-agent-builder",
+      "name": "Fabric IQ in Agent Builder",
+      "iq": "Fabric IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Agent Builder can ground declarative agents in permitted Power BI content.",
+      "caveats": "Microsoft identifies the Fabric capability as GA; supported content, tenant settings and user licensing apply.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-integrations-doc",
+          "title": "Fabric IQ integrations overview",
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/overview",
+          "updated": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-file-source",
+      "name": "File knowledge source",
+      "iq": "Foundry IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Upload files directly for managed indexing and knowledge-base retrieval.",
+      "caveats": "GA applies to the stable API; asynchronous ingestion and other preview-specific features have separate availability and limits.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-whats-new",
+          "title": "What's new in Foundry IQ",
+          "url": "https://learn.microsoft.com/en-us/azure/search/whats-new",
+          "updated": "2026-11-23"
+        },
+        {
+          "id": "foundry-iq-file-doc",
+          "title": "Create a file knowledge source",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-file",
+          "updated": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-sharepoint-indexed",
+      "name": "Indexed SharePoint knowledge source",
+      "iq": "Foundry IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Index SharePoint content for agentic retrieval with supported permission controls.",
+      "caveats": "GA applies to the indexed source using the stable 2026-10-01 API. Configure permissions and synchronization; remote SharePoint is a separate preview source.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-sharepoint-indexed-doc",
+          "title": "Create an indexed SharePoint knowledge source",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-sharepoint-indexed",
+          "updated": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-sharepoint-remote",
+      "name": "Remote SharePoint knowledge source",
+      "iq": "Foundry IQ",
+      "ring": "Public Preview",
+      "summary": "Retrieve SharePoint content without creating a local SharePoint index.",
+      "caveats": "Public preview uses the Copilot Retrieval API; check licensing, user permissions and content limitations.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-sharepoint-remote-doc",
+          "title": "Create a remote SharePoint knowledge source",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-sharepoint-remote",
+          "updated": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-fabric-data-agent-source",
+      "name": "Fabric data agent knowledge source",
+      "iq": "Foundry IQ",
+      "ring": "Public Preview",
+      "summary": "Query a remote Fabric data agent through a Foundry IQ knowledge base.",
+      "caveats": "Public preview queries live data using end-user authentication. Fabric capacity, source permissions and cross-service processing considerations apply.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-fabric-data-agent-doc",
+          "title": "Create a Fabric Data Agent knowledge source",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-fabric-data-agent",
+          "updated": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-knowledge-graphs",
+      "name": "Foundry IQ knowledge graphs",
+      "iq": "Foundry IQ",
+      "ring": "Public Preview",
+      "summary": "Knowledge graphs connect entities and topics across organizational content.",
+      "caveats": "Public preview supports entity and topic approaches. Using an ontology to build a graph is distinct from querying a remote Fabric ontology source.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-graphs-announcement",
+          "title": "Foundry IQ knowledge graphs (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-retriever-one",
+      "name": "Microsoft Retriever 1",
+      "iq": "Foundry IQ",
+      "ring": "Public Preview",
+      "summary": "A specialized retrieval model plans searches for Foundry IQ.",
+      "caveats": "Public preview requires a supported region and plan. An MRC update separately names IQ Retriever Zero; the sources do not establish that the names refer to the same model.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-retriever-doc",
+          "title": "Use Microsoft Retriever 1",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-use-microsoft-retriever",
+          "updated": "2026-11-25"
+        },
+        {
+          "id": "foundry-iq-graphs-announcement",
+          "title": "Foundry IQ knowledge graphs and Retriever 1 (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683",
+          "published": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-ontology",
+      "name": "Fabric IQ ontology",
+      "iq": "Fabric IQ",
+      "ring": "Preview",
+      "summary": "Define business entities, relationships and rules and bind them to enterprise data.",
+      "caveats": "Microsoft describes this feature as preview without specifying its preview type. Check documented capacity and workspace requirements.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-ontology-doc",
+          "title": "What is ontology in Microsoft Fabric?",
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-ontology-agent",
+      "name": "Fabric IQ ontology agent",
+      "iq": "Fabric IQ",
+      "ring": "Preview",
+      "summary": "Build and operate Fabric ontologies through a natural-language chat interface.",
+      "caveats": "Microsoft describes the ontology agent as preview without specifying its preview type.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-ontology-agent-doc",
+          "title": "Use the ontology agent",
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-semantic-views",
+      "name": "Fabric IQ semantic views",
+      "iq": "Fabric IQ",
+      "ring": "Preview",
+      "summary": "Define reusable business metrics and relationships alongside data in OneLake.",
+      "caveats": "Microsoft describes semantic views as preview without specifying its preview type. Preview creation is limited to lakehouses and published metrics require DAX.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-semantic-views-doc",
+          "title": "Semantic views in Microsoft Fabric",
+          "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-overview"
+        }
+      ]
+    },
+    {
+      "id": "fabric-data-agent-copilot-studio",
+      "name": "Fabric data agent in Copilot Studio",
+      "iq": "Fabric IQ",
+      "ring": "Preview",
+      "summary": "Connect a Fabric data agent to a custom agent in Microsoft Copilot Studio.",
+      "caveats": "Microsoft describes this integration as preview without specifying its preview type. Responses may be processed outside Fabric's compliance boundary or geographic region.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-data-agent-copilot-studio-doc",
+          "title": "Consume a data agent in Microsoft Copilot Studio",
+          "url": "https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq-foundry-tool",
+      "name": "Fabric IQ tool in Foundry",
+      "iq": "Fabric IQ",
+      "ring": "Preview",
+      "summary": "Connect Foundry agents to Fabric IQ data and semantic context.",
+      "caveats": "Microsoft describes the Fabric IQ integration as preview without specifying its preview type. Configure supported Fabric resources and permissions.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "fabric-iq-foundry-tool-doc",
+          "title": "Connect agents to Microsoft Fabric with Fabric IQ",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric-iq"
+        }
+      ]
+    },
+    {
+      "id": "web-iq-scopes-auto",
+      "name": "Web IQ Scopes in Auto",
+      "iq": "Web IQ",
+      "ring": "Preview",
+      "summary": "Apply named inclusion or exclusion lists to Web IQ Auto results.",
+      "caveats": "Microsoft describes Scopes in Auto as preview without specifying its preview type; filtering applies only to Web and News results.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "web-iq-ignite-announcement",
+          "title": "What's new with Web IQ: Ignite 2026 edition (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183"
+        }
+      ]
+    },
+    {
+      "id": "work-iq-retrieve",
+      "name": "Work IQ Retrieve",
+      "iq": "Work IQ",
+      "ring": "Announced",
+      "summary": "Enable agents to retrieve relevant Microsoft 365 content and context through Work IQ.",
+      "caveats": "MRC roadmap item 570673 is in development and lists November 2026 as a planned GA month; that date does not establish a launch.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "work-iq-retrieve-roadmap",
+          "title": "Microsoft 365 roadmap item 570673",
+          "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=570673"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-mcp-knowledge-source",
+      "name": "MCP server knowledge source",
+      "iq": "Foundry IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Register an MCP server as a read-only federated knowledge source for Foundry IQ.",
+      "caveats": "MRC Azure Update 563411 classifies this as GA. The setup documentation still labels it public preview; verify API and endpoint requirements.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "mrc-azure-update-563411",
+          "title": "MRC Azure Update 563411: MCP server knowledge sources in Foundry IQ",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide"
+        },
+        {
+          "id": "foundry-iq-mcp-knowledge-source-doc",
+          "title": "Create an MCP server knowledge source",
+          "url": "https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-mcp-server"
+        }
+      ]
+    },
+    {
+      "id": "foundry-iq-serverless-ga",
+      "name": "Foundry IQ Serverless GA",
+      "iq": "Foundry IQ",
+      "ring": "Announced",
+      "summary": "General availability of Foundry IQ Serverless is planned for December 2026.",
+      "caveats": "The announced GA milestone is future-dated; do not treat it as available now. This does not claim that every serverless experience is unavailable.",
+      "reviewed": "2026-11-26",
+      "sources": [
+        {
+          "id": "foundry-iq-graphs-announcement",
+          "title": "Foundry IQ knowledge graphs and Serverless (announcement)",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683",
+          "published": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}

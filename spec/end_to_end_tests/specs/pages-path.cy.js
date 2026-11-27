@@ -1,0 +1,35 @@
+describe('Project-path static hosting', () => {
+  it('loads assets and navigates between both radars within the project path', () => {
+    const host = Cypress.env('host')
+    const pathname = new URL(host).pathname
+    cy.visit(host)
+    cy.get('.hero-banner__title-text').should('contain.text', 'IQ Radar')
+    cy.get('.radar-legends img').each(($image) => {
+      cy.wrap($image).should(($img) => {
+        if ($img[0].naturalWidth <= 0) throw new Error('Legend image did not load')
+        if (!new URL($img[0].src).pathname.startsWith(`${pathname}images/`)) {
+          throw new Error('Legend image is outside the project path')
+        }
+      })
+    })
+    cy.get('link[rel="icon"]').then(($icon) => {
+      if (new URL($icon[0].href).pathname !== `${pathname}images/iq-radar-favicon.svg`) {
+        throw new Error('Favicon is outside the project path')
+      }
+    })
+    cy.contains('a', 'Explore the Over The Horizon IQ Radar').click()
+    cy.location('pathname').should('eq', pathname)
+    cy.title().should('eq', 'Over The Horizon IQ Radar')
+    cy.get('.horizon-ring-key li').should('have.length', 5)
+    cy.contains('.iq-nav button', 'Web IQ').click()
+    cy.contains('.blip-list button', 'Web IQ Commerce').click()
+    cy.get('#iq-route-title').should('have.text', 'Web IQ Commerce')
+    cy.reload()
+    cy.get('#iq-route-title').should('have.text', 'Web IQ Commerce')
+    cy.contains('a', 'Explore the IQ Radar').click()
+    cy.location('pathname').should('eq', pathname)
+    cy.get('.hero-banner__title-text a').click()
+    cy.location('pathname').should('eq', pathname)
+    cy.title().should('eq', 'IQ Radar')
+  })
+})
