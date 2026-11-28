@@ -20,6 +20,19 @@ describe('Project-path static hosting', () => {
     cy.contains('.horizon-context .iq-view-switcher a', 'IQ Connectivity').click()
     cy.location('pathname').should('eq', pathname)
     cy.title().should('eq', 'IQ Connectivity')
+    cy.get('#connectivity-panel-map iframe').then(($frame) => {
+      if (new URL($frame[0].src).pathname !== `${pathname}iq-connectivity/iq-map.html`) {
+        throw new Error('Connection map frame is outside the project path')
+      }
+    })
+    cy.get('#connectivity-panel-map iframe').its('0.contentDocument.body').should('not.be.empty')
+    cy.get('#connectivity-tab-spectrum').click()
+    cy.get('#connectivity-panel-spectrum iframe').then(($frame) => {
+      if (new URL($frame[0].src).pathname !== `${pathname}iq-connectivity/effort-spectrum.html`) {
+        throw new Error('Build spectrum frame is outside the project path')
+      }
+    })
+    cy.get('#connectivity-tab-routes').click()
     cy.get('.connectivity-sector').should('have.length', 4)
     cy.contains('.iq-radar-context:not(.horizon-context) .iq-view-switcher a', 'Over The Horizon').click()
     cy.location('pathname').should('eq', pathname)

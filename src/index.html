@@ -167,48 +167,123 @@
         <div class="connectivity-infographic__intro">
           <h2 id="connectivity-title">Microsoft IQ is the umbrella platform</h2>
           <p>
-            Work IQ, Web IQ, Fabric IQ, and Foundry IQ are peer capabilities. Routes below describe specific, documented
-            connections—not a universal hub or a promise that every IQ connects to every product.
+            Work IQ, Web IQ, Fabric IQ, and Foundry IQ are peer capabilities. These views describe specific, documented
+            connections and build effort—not a universal hub or a promise that every IQ connects to every product.
           </p>
         </div>
-        <div class="connectivity-infographic__controls">
-          <label for="connectivity-search">Find a connection</label>
-          <input id="connectivity-search" type="search" placeholder="Search products, agents, or routes" />
-          <label for="connectivity-availability">Availability</label>
-          <select id="connectivity-availability">
-            <option value="">All route statuses</option>
-            <option value="Built in">Built in</option>
-            <option value="Requires setup">Requires setup</option>
-            <option value="Preview">Preview</option>
-            <option value="Coming later">Coming later</option>
-          </select>
-          <p class="connectivity-results__status" role="status" aria-live="polite"></p>
+        <div class="connectivity-tabs" role="tablist" aria-label="IQ Connectivity views">
+          <button
+            type="button"
+            role="tab"
+            id="connectivity-tab-map"
+            aria-controls="connectivity-panel-map"
+            aria-selected="true"
+            data-view="map"
+          >
+            Connection map
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="connectivity-tab-spectrum"
+            aria-controls="connectivity-panel-spectrum"
+            aria-selected="false"
+            tabindex="-1"
+            data-view="spectrum"
+          >
+            Build spectrum
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="connectivity-tab-routes"
+            aria-controls="connectivity-panel-routes"
+            aria-selected="false"
+            tabindex="-1"
+            data-view="routes"
+          >
+            Route reference
+          </button>
         </div>
-        <dl class="connectivity-legend" aria-label="Route availability definitions">
-          <div class="connectivity-legend__native">
-            <dt>Built in</dt>
-            <dd>Part of the product experience; licensing and permissions may still apply.</dd>
+        <div
+          class="connectivity-panel"
+          role="tabpanel"
+          id="connectivity-panel-map"
+          aria-labelledby="connectivity-tab-map"
+        >
+          <p class="connectivity-panel__actions">
+            <a href="iq-connectivity/iq-map.html" target="_blank" rel="noopener">Open the connection map full page</a>
+          </p>
+          <iframe
+            class="connectivity-frame"
+            title="IQ connection map: where each IQ connects"
+            data-src="iq-connectivity/iq-map.html?clawpilotTheme=light"
+          ></iframe>
+        </div>
+        <div
+          class="connectivity-panel"
+          role="tabpanel"
+          id="connectivity-panel-spectrum"
+          aria-labelledby="connectivity-tab-spectrum"
+          hidden
+        >
+          <p class="connectivity-panel__actions">
+            <a href="iq-connectivity/effort-spectrum.html" target="_blank" rel="noopener"
+              >Open the build spectrum full page</a
+            >
+          </p>
+          <iframe
+            class="connectivity-frame"
+            title="IQ integration spectrum: build effort by approach"
+            data-src="iq-connectivity/effort-spectrum.html?clawpilotTheme=light"
+          ></iframe>
+        </div>
+        <div
+          class="connectivity-panel"
+          role="tabpanel"
+          id="connectivity-panel-routes"
+          aria-labelledby="connectivity-tab-routes"
+          hidden
+        >
+          <div class="connectivity-infographic__controls">
+            <label for="connectivity-search">Find a connection</label>
+            <input id="connectivity-search" type="search" placeholder="Search products, agents, or routes" />
+            <label for="connectivity-availability">Availability</label>
+            <select id="connectivity-availability">
+              <option value="">All route statuses</option>
+              <option value="Built in">Built in</option>
+              <option value="Requires setup">Requires setup</option>
+              <option value="Preview">Preview</option>
+              <option value="Coming later">Coming later</option>
+            </select>
+            <p class="connectivity-results__status" role="status" aria-live="polite"></p>
           </div>
-          <div class="connectivity-legend__configured">
-            <dt>Requires setup</dt>
-            <dd>A documented route that must be configured or published.</dd>
-          </div>
-          <div class="connectivity-legend__preview">
-            <dt>Preview</dt>
-            <dd>Not generally available; access, eligibility, and limitations vary by route.</dd>
-          </div>
-          <div class="connectivity-legend__announced">
-            <dt>Coming later</dt>
-            <dd>Announced, but not yet available for this route.</dd>
-          </div>
-        </dl>
-        <div class="connectivity-results" aria-label="Documented connections by IQ"></div>
-        <p class="connectivity-empty" hidden>No connections match those filters. Try another search or status.</p>
-        <p class="connectivity-infographic__note">
-          Preview includes route-specific Frontier or other preview access; it is not public GA. Business plugins use
-          the shared Microsoft IQ API pattern and may require Frontier eligibility or access requests. That shared
-          pattern is distinct from individual IQ-to-product routes.
-        </p>
+          <dl class="connectivity-legend" aria-label="Route availability definitions">
+            <div class="connectivity-legend__native">
+              <dt>Built in</dt>
+              <dd>Part of the product experience; licensing and permissions may still apply.</dd>
+            </div>
+            <div class="connectivity-legend__configured">
+              <dt>Requires setup</dt>
+              <dd>A documented route that must be configured or published.</dd>
+            </div>
+            <div class="connectivity-legend__preview">
+              <dt>Preview</dt>
+              <dd>Not generally available; access, eligibility, and limitations vary by route.</dd>
+            </div>
+            <div class="connectivity-legend__announced">
+              <dt>Coming later</dt>
+              <dd>Announced, but not yet available for this route.</dd>
+            </div>
+          </dl>
+          <div class="connectivity-results" aria-label="Documented connections by IQ"></div>
+          <p class="connectivity-empty" hidden>No connections match those filters. Try another search or status.</p>
+          <p class="connectivity-infographic__note">
+            Preview includes route-specific Frontier or other preview access; it is not public GA. Business plugins use
+            the shared Microsoft IQ API pattern and may require Frontier eligibility or access requests. That shared
+            pattern is distinct from individual IQ-to-product routes.
+          </p>
+        </div>
       </section>
       <div id="error-container" class="error-container home-page"></div>
       <div class="input-sheet-form home-page">

@@ -24,6 +24,7 @@ const InvalidConfigError = require('../exceptions/invalidConfigError')
 const InvalidContentError = require('../exceptions/invalidContentError')
 const FileNotFoundError = require('../exceptions/fileNotFoundError')
 const { renderConnectivityInfographic } = require('../graphing/components/connectivityInfographic')
+const { initConnectivityTabs } = require('../graphing/components/connectivityTabs')
 const microsoftIqRingLabels = {
   'Native GA': 'Built in',
   Configured: 'Requires setup',
@@ -319,7 +320,7 @@ const Factory = function () {
         document.querySelector('#generated-radar-link').textContent = title
         document.querySelector('.iq-radar-context h2').textContent = 'Explore documented IQ connections.'
         document.querySelector('.iq-radar-context > p').textContent =
-          'Microsoft IQ capabilities connect to products and agents through distinct routes. Select a route to inspect availability, setup, caveats, and sources.'
+          'Microsoft IQ capabilities connect to products and agents through distinct routes. Explore the connection map, compare build effort on the spectrum, or inspect route availability, setup, caveats, and sources.'
         document.querySelector('.iq-radar-guide').hidden = true
         document.querySelector('.helper-description > p').style.display = 'none'
         document.querySelector('.helper-description .loader-text').style.display = 'none'
@@ -327,6 +328,7 @@ const Factory = function () {
         document.querySelector('#radar').hidden = true
         document.querySelector('#iq-radar-explorer').hidden = true
         renderConnectivityInfographic(microsoftIqRadar)
+        initConnectivityTabs()
       } else {
         plotRadarGraph('IQ Radar', microsoftIqRadar, 'Microsoft IQ', [])
       }

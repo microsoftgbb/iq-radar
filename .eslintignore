@@ -17,3 +17,5 @@ cypress/
 .nyc_output
 
 .private.notes
+
+src/static/

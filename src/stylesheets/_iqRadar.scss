@@ -294,6 +294,64 @@
       }
     }
 
+    .connectivity-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 16px;
+
+      [role='tab'] {
+        min-height: 44px;
+        padding: 8px 18px;
+        border: 1px solid var(--iq-border);
+        border-radius: 999px;
+        background: var(--iq-surface);
+        color: var(--iq-text);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover,
+        &[aria-selected='true'] {
+          border-color: var(--iq-accent);
+          background: var(--iq-soft);
+          color: var(--iq-accent);
+        }
+
+        &:focus-visible {
+          outline: 3px solid var(--iq-accent);
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    .connectivity-panel {
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .connectivity-panel__actions {
+      margin: 0 0 8px;
+      font-size: 14px;
+      text-align: right;
+
+      a {
+        color: var(--iq-accent);
+        font-weight: 600;
+      }
+    }
+
+    .connectivity-frame {
+      display: block;
+      width: 100%;
+      min-height: 480px;
+      border: 1px solid var(--iq-border);
+      border-radius: 12px;
+      background: var(--iq-surface);
+    }
+
     .connectivity-infographic__controls {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(190px, 0.4fr);

@@ -78,6 +78,12 @@ module.exports = {
         type: 'asset/resource',
       },
       {
+        test: /\.html$/,
+        include: path.resolve(__dirname, 'src/static'),
+        type: 'asset/resource',
+        generator: { filename: 'iq-connectivity/[name][ext]' },
+      },
+      {
         test: require.resolve('jquery'),
         loader: 'expose-loader',
         options: { exposes: ['$', 'jQuery'] },
