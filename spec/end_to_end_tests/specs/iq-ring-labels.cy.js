@@ -1,6 +1,6 @@
 describe('IQ Radar ring labels', () => {
   it('matches each availability legend color to its radar ring', () => {
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.get('.iq-ring-key:not(.horizon-ring-key) li')
       .should('have.length', 4)
       .each(($item, index) => {
@@ -16,7 +16,7 @@ describe('IQ Radar ring labels', () => {
 
   it('centers the radar and shows connection details below it only when selected', () => {
     cy.viewport(1440, 1000)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.get('.iq-map__hint').should('be.visible').and('contain.text', 'Select a dot or route name')
     cy.get('.iq-route-panel').should('not.be.visible')
     cy.get('.iq-map').should(($map) => {
@@ -39,7 +39,7 @@ describe('IQ Radar ring labels', () => {
   })
 
   it('shows and clears no-results search guidance', () => {
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.get('#auto-complete').type('no-such-iq-connection')
     cy.get('.iq-search-feedback').should('be.visible').and('contain.text', 'No connections found')
     cy.get('#auto-complete').clear().type('Copilot')
@@ -51,7 +51,7 @@ describe('IQ Radar ring labels', () => {
 
   it('copies the current route link and reports clipboard errors', () => {
     cy.viewport(1440, 900)
-    cy.visit(Cypress.env('host'), {
+    cy.visit(`${Cypress.env('host')}?radar=iq`, {
       onBeforeLoad(win) {
         Object.defineProperty(win.navigator, 'clipboard', {
           configurable: true,
@@ -75,7 +75,7 @@ describe('IQ Radar ring labels', () => {
 
   it('expands dot hit areas without changing the visible dot and opens the intended route', () => {
     cy.viewport(1440, 900)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.get('.blip-link[aria-label*="Microsoft 365 Copilot context"]')
       .find('.iq-blip-target')
       .should(($target) => {
@@ -89,7 +89,7 @@ describe('IQ Radar ring labels', () => {
   ;[1440, 390].forEach((width) => {
     it(`introduces the radar and leads to working routes at ${width}px`, () => {
       cy.viewport(width, 900)
-      cy.visit(Cypress.env('host'))
+      cy.visit(`${Cypress.env('host')}?radar=iq`)
       cy.get('.iq-radar-context').should('be.visible').and('contain.text', 'Explore documented connections')
       cy.get('.iq-radar-updated time')
         .should('be.visible')
@@ -127,7 +127,7 @@ describe('IQ Radar ring labels', () => {
 
   it('keeps the map stable, synchronizes accessible state, and restores route history', () => {
     cy.viewport(1440, 1000)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     let mapWidth
     cy.get('#radar-plot').then(($map) => {
       mapWidth = $map[0].getBoundingClientRect().width
@@ -160,7 +160,7 @@ describe('IQ Radar ring labels', () => {
 
   it('animates sector zoom and the return to all IQs without moving the layout', () => {
     cy.viewport(1440, 1000)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     let overviewWidth
     cy.get('#radar-plot').then(($map) => {
       overviewWidth = $map[0].viewBox.baseVal.width
@@ -193,7 +193,7 @@ describe('IQ Radar ring labels', () => {
 
   it('skips zoom animation when reduced motion is requested', () => {
     cy.viewport(1440, 1000)
-    cy.visit(Cypress.env('host'), {
+    cy.visit(`${Cypress.env('host')}?radar=iq`, {
       onBeforeLoad(win) {
         const matchMedia = win.matchMedia.bind(win)
         cy.stub(win, 'matchMedia').callsFake((query) => {
@@ -213,7 +213,7 @@ describe('IQ Radar ring labels', () => {
 
   it('finishes rapid IQ selections on the latest sector with complete labels', () => {
     cy.viewport(1440, 1000)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.window().then((win) => {
       ;['Work IQ', 'Fabric IQ', 'Foundry IQ'].forEach((iq) => {
         win.document.querySelector(`.iq-nav button[data-iq="${iq}"]`).click()
@@ -238,7 +238,7 @@ describe('IQ Radar ring labels', () => {
 
   it('supports mobile IQ navigation, keyboard selection, and closing details', () => {
     cy.viewport(390, 844)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.get('.iq-nav').should('not.be.visible')
     cy.get('.all-quadrants-mobile button').should('have.length', 4).and('be.visible')
     cy.contains('.all-quadrants-mobile button', 'Work IQ').click()
@@ -267,7 +267,7 @@ describe('IQ Radar ring labels', () => {
 
   it('prints every IQ even when one is selected', () => {
     cy.viewport(390, 844)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.contains('.all-quadrants-mobile button', 'Work IQ').click()
     cy.get('.quadrant-table[hidden]').should('have.length', 3)
     cy.then(() =>
@@ -289,7 +289,7 @@ describe('IQ Radar ring labels', () => {
 
   it('explains unavailable route links rather than showing another route', () => {
     cy.viewport(390, 844)
-    cy.visit(`${Cypress.env('host')}/#route=missing`)
+    cy.visit(`${Cypress.env('host')}?radar=iq#route=missing`)
     cy.get('#iq-route-title').should('be.visible').and('have.text', 'Connection not found')
     cy.get('.iq-route-content').should('contain.text', 'not in the current dataset')
   })
@@ -310,7 +310,7 @@ describe('IQ Radar ring labels', () => {
 
   it('shows complete, non-overlapping ring names on the radar', () => {
     cy.viewport(1440, 900)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.get('#radar-plot .quadrant-group').each(($quadrant) => {
       cy.wrap($quadrant).find('.line-text').should('have.length', 4)
       const expected = ['Built in', 'Requires setup', 'Preview', 'Coming later']
@@ -330,7 +330,7 @@ describe('IQ Radar ring labels', () => {
 
   it('renders one semantic heading per IQ route list', () => {
     cy.viewport(1440, 900)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     ;['Work IQ', 'Web IQ', 'Fabric IQ', 'Foundry IQ'].forEach((name) => {
       cy.get('.quadrant-table__name')
         .filter((_index, heading) => heading.textContent === name)
@@ -343,7 +343,7 @@ describe('IQ Radar ring labels', () => {
 
   it('distinguishes new and existing blips and describes the legend', () => {
     cy.viewport(1440, 900)
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.get('.radar-legends').should('contain.text', 'New (outlined)').and('contain.text', 'Existing (solid)')
     cy.get('.blip-link[aria-label*="Foundry hosted agents on AKS"]').as('newBlip')
     cy.get('@newBlip').should('have.attr', 'aria-label').and('contain', 'New.')
@@ -356,7 +356,7 @@ describe('IQ Radar ring labels', () => {
   })
 
   it('shows the new Work IQ agent and chat routes', () => {
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     ;['Agent Builder declarative agents', 'Researcher and Analyst agents', 'Copilot Chat Work IQ grounding'].forEach(
       (name) => {
         cy.get('.blip-link').filter(`[aria-label*="${name}"]`).should('have.length', 1)
@@ -365,7 +365,7 @@ describe('IQ Radar ring labels', () => {
   })
 
   it('omits the print button from the IQ Radar', () => {
-    cy.visit(Cypress.env('host'))
+    cy.visit(`${Cypress.env('host')}?radar=iq`)
     cy.contains('Generate new Radar').should('not.exist')
     cy.contains('button', 'Print this Radar').should('not.exist')
   })

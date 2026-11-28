@@ -1,12 +1,24 @@
 describe('Over The Horizon IQ Radar', () => {
-  it('introduces the Horizon radar without the removed platform copy', () => {
+  it('uses Horizon as the landing view and keeps Microsoft IQ context accurate', () => {
     cy.visit(`${Cypress.env('host')}?radar=horizon`)
     cy.get('.hero-banner__eyebrow').should('be.visible').and('have.text', 'Looking beyond the line of sight')
     cy.get('.hero-banner__title-text').should('have.text', 'Over The Horizon IQ Radar')
     cy.get('.horizon-context').should('not.contain.text', 'not a fifth sector')
     cy.get('.horizon-context').should('not.contain.text', 'Select a feature for its scope and sources')
     cy.visit(Cypress.env('host'))
-    cy.get('.hero-banner__eyebrow').should('not.be.visible')
+    cy.get('.hero-banner__eyebrow').should('be.visible')
+    cy.get('.hero-banner__title-text').should('have.text', 'Over The Horizon IQ Radar')
+    cy.contains('.horizon-context .iq-view-switcher a', 'Over The Horizon').should('have.attr', 'aria-current', 'page')
+  })
+
+  it('keeps old IQ Radar deep links resolvable without putting the legacy radar in navigation', () => {
+    const route = encodeURIComponent('Work IQ/Microsoft 365 Copilot context')
+    cy.visit(`${Cypress.env('host')}/#route=${route}`)
+    cy.title().should('eq', 'IQ Radar')
+    cy.get('#iq-route-title').should('have.text', 'Microsoft 365 Copilot context')
+    cy.get('.iq-view-switcher').should('not.be.visible')
+    cy.visit(Cypress.env('host'))
+    cy.get('.hero-banner__title-text').should('have.text', 'Over The Horizon IQ Radar')
   })
 
   it('matches each availability legend color to its radar ring', () => {
@@ -88,12 +100,24 @@ describe('Over The Horizon IQ Radar', () => {
     })
   })
 
-  it('links the two radars and preserves stable feature links', () => {
+  it('links Horizon and the IQ Connectivity map with route evidence', () => {
     cy.viewport(1440, 1000)
     cy.visit(Cypress.env('host'))
-    cy.contains('a', 'Explore the Over The Horizon IQ Radar').click()
+    cy.contains('.horizon-context .iq-view-switcher a', 'IQ Connectivity').click()
+    cy.title().should('eq', 'IQ Connectivity')
+    cy.get('#connectivity-infographic').should('be.visible')
+    cy.get('.connectivity-sector').should('have.length', 4)
+    cy.get('.connectivity-route').should('have.length.greaterThan', 20)
+    cy.get('#connectivity-search').type('Microsoft 365 Copilot context')
+    cy.get('.connectivity-route:visible').should('have.length', 1)
+    cy.contains('summary', 'Microsoft 365 Copilot context').click()
+    cy.get('.connectivity-route__description')
+      .should('contain.text', 'Prerequisites and caveats')
+      .and('contain.text', 'Sources')
+    cy.get('.connectivity-route__description a').should('have.attr', 'rel', 'noopener noreferrer')
+    cy.contains('.iq-radar-context:not(.horizon-context) .iq-view-switcher a', 'Over The Horizon').click()
     cy.title().should('eq', 'Over The Horizon IQ Radar')
-    cy.get('#auto-complete').should('have.attr', 'aria-label', 'Find a feature')
+    cy.get('#auto-complete').should('be.visible').and('have.attr', 'aria-label', 'Find a feature')
     cy.get('.horizon-ring-key').should('be.visible').and('contain.text', 'Private Preview')
     cy.contains('summary', 'Research notes: not plotted').should('not.exist')
     cy.contains('.iq-nav button', 'Web IQ').click()
@@ -113,8 +137,6 @@ describe('Over The Horizon IQ Radar', () => {
     cy.reload()
     cy.get('#iq-route-title').should('have.text', 'Web IQ Commerce')
     cy.get('.iq-route-content').should('contain.text', 'Sources')
-    cy.contains('a', 'Explore the IQ Radar').click()
-    cy.title().should('eq', 'IQ Radar')
   })
 
   it('supports feature navigation on mobile without horizontal overflow', () => {

@@ -225,6 +225,294 @@
       }
     }
 
+    .iq-view-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 0;
+
+      &[hidden] {
+        display: none;
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 16px;
+        border: 1px solid var(--iq-border);
+        border-radius: 999px;
+        color: var(--iq-text);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover,
+        &[aria-current='page'] {
+          border-color: var(--iq-accent);
+          background: var(--iq-soft);
+          color: var(--iq-accent);
+        }
+      }
+    }
+
+    .connectivity-infographic {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto 48px;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    &.connectivity-page {
+      #radar,
+      #iq-radar-explorer,
+      .input-sheet-form,
+      .iq-ring-key,
+      .all-quadrants-mobile {
+        display: none;
+      }
+    }
+
+    .connectivity-infographic__intro {
+      padding: 24px;
+      border: 1px solid var(--iq-border);
+      border-radius: 12px;
+      background: var(--iq-soft);
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: clamp(20px, 2vw, 26px);
+      }
+
+      p {
+        max-width: 800px;
+        margin: 0;
+        color: var(--iq-muted);
+        line-height: 1.6;
+      }
+    }
+
+    .connectivity-infographic__controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 0.4fr);
+      gap: 8px 16px;
+      align-items: center;
+      margin: 24px 0;
+
+      label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      input,
+      select {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 12px;
+        border: 1px solid var(--iq-border);
+        border-radius: 8px;
+        background: var(--iq-surface);
+        color: var(--iq-text);
+        font: inherit;
+      }
+
+      label[for='connectivity-search'] {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      #connectivity-search {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      label[for='connectivity-availability'] {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      #connectivity-availability {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .connectivity-results__status {
+        grid-column: 1 / -1;
+        margin: 0;
+        color: var(--iq-muted);
+        font-size: 14px;
+      }
+    }
+
+    .connectivity-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .connectivity-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 24px;
+
+      > div {
+        padding: 10px 12px;
+        border-left: 4px solid var(--iq-border);
+        border-radius: 0 6px 6px 0;
+        background: var(--iq-soft);
+      }
+
+      > .connectivity-legend__native {
+        border-left-color: #1a7f37;
+      }
+
+      > .connectivity-legend__configured {
+        border-left-color: #0969da;
+      }
+
+      > .connectivity-legend__preview {
+        border-left-color: #bf8700;
+      }
+
+      > .connectivity-legend__announced {
+        border-left-color: #7736a6;
+      }
+
+      dt {
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      dd {
+        margin: 4px 0 0;
+        color: var(--iq-muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+    }
+
+    .connectivity-sector {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--iq-border);
+      border-radius: 12px;
+      background: var(--iq-surface);
+
+      &[hidden] {
+        display: none;
+      }
+
+      h2 {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0;
+        font-size: 21px;
+      }
+    }
+
+    .connectivity-sector__description {
+      margin: 4px 0 16px;
+      color: var(--iq-muted);
+      font-size: 14px;
+    }
+
+    .connectivity-sector__count {
+      flex: 0 0 auto;
+      color: var(--iq-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .connectivity-sector__routes {
+      display: grid;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .connectivity-route {
+      border: 1px solid var(--iq-border);
+      border-left: 4px solid var(--iq-border);
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+
+      &[hidden] {
+        display: none;
+      }
+
+      &[data-availability='Built in'] {
+        border-left-color: #1a7f37;
+      }
+
+      &[data-availability='Requires setup'] {
+        border-left-color: #0969da;
+      }
+
+      &[data-availability='Preview'] {
+        border-left-color: #bf8700;
+      }
+
+      &[data-availability='Coming later'] {
+        border-left-color: #7736a6;
+      }
+    }
+
+    .connectivity-route__summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      list-style-position: inside;
+
+      &::marker {
+        color: var(--iq-accent);
+      }
+    }
+
+    .connectivity-route__status {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--iq-soft);
+      color: var(--iq-muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .connectivity-route__description {
+      padding: 0 14px 14px;
+      color: var(--iq-muted);
+      font-size: 14px;
+      line-height: 1.6;
+
+      p {
+        margin: 8px 0;
+      }
+    }
+
+    .connectivity-infographic__note,
+    .connectivity-empty {
+      padding: 16px 0 0;
+      color: var(--iq-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .connectivity-empty[hidden] {
+      display: none;
+    }
+
     .iq-radar-guide {
       margin-top: 8px;
       font-size: 15px;
@@ -713,6 +1001,14 @@
     }
 
     @media (max-width: 900px) {
+      .connectivity-results {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .connectivity-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       #radar {
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
@@ -727,6 +1023,36 @@
 
         &[data-iq=''] .quadrant-table__container {
           display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .connectivity-infographic__controls {
+          grid-template-columns: minmax(0, 1fr);
+
+          label[for='connectivity-search'],
+          #connectivity-search,
+          label[for='connectivity-availability'],
+          #connectivity-availability,
+          .connectivity-results__status {
+            grid-column: 1;
+            grid-row: auto;
+          }
+        }
+
+        .connectivity-infographic__intro,
+        .connectivity-sector {
+          padding: 16px;
+        }
+
+        .connectivity-legend {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .connectivity-route__summary {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 6px;
         }
       }
 

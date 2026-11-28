@@ -23,6 +23,7 @@ const { getGraphSize, graphConfig, isValidConfig } = require('../graphing/config
 const InvalidConfigError = require('../exceptions/invalidConfigError')
 const InvalidContentError = require('../exceptions/invalidContentError')
 const FileNotFoundError = require('../exceptions/fileNotFoundError')
+const { renderConnectivityInfographic } = require('../graphing/components/connectivityInfographic')
 const microsoftIqRingLabels = {
   'Native GA': 'Built in',
   Configured: 'Requires setup',
@@ -244,8 +245,13 @@ const Factory = function () {
   var self = {}
   self.build = function () {
     const searchParams = new URLSearchParams(window.location.search)
-    const isHorizon = searchParams.get('radar') === 'horizon'
-    const shouldBuildIqRadar = !window.location.search || searchParams.get('radar') === 'iq' || isHorizon
+    const hashParams = new URLSearchParams(window.location.hash.slice(1))
+    const radar = searchParams.get('radar')
+    const legacyIqLink =
+      microsoftIqQuadrants.includes(hashParams.get('iq')) || (hashParams.get('route') || '').includes('/')
+    const isHorizon = radar === 'horizon' || (!window.location.search && !legacyIqLink)
+    const isConnectivity = radar === 'connectivity'
+    const shouldBuildIqRadar = !window.location.search || ['iq', 'horizon', 'connectivity'].includes(radar)
 
     if (shouldBuildIqRadar) {
       graphConfig.quadrants = microsoftIqQuadrants
@@ -275,6 +281,10 @@ const Factory = function () {
     if (shouldBuildIqRadar) {
       document.body.classList.add('iq-radar-page')
       document.body.classList.toggle('horizon-radar-page', isHorizon)
+      document.body.classList.toggle('connectivity-page', isConnectivity)
+      if (!isHorizon && !isConnectivity) {
+        document.querySelector('.iq-radar-context .iq-view-switcher').hidden = true
+      }
       if (isHorizon) {
         const context = document.querySelector('#horizon-context-template')
         context.after(context.content.cloneNode(true))
@@ -298,6 +308,25 @@ const Factory = function () {
         reviewed.dateTime = horizonDataset.lastReviewed
         reviewed.textContent = horizonDataset.lastReviewed
         plotRadarGraph(title, horizonData.toBlips(horizonDataset), 'Microsoft IQ', [])
+      } else if (isConnectivity) {
+        const title = 'IQ Connectivity'
+        document.title = title
+        document.querySelector('.hero-banner__eyebrow').hidden = false
+        document.querySelector('.hero-banner__eyebrow').textContent = 'How the IQs connect'
+        document.querySelector('.hero-banner__title-text').textContent = title
+        document.querySelector('.footer-left').textContent = title
+        document.querySelector('.pdf-footer-title').textContent = title
+        document.querySelector('#generated-radar-link').textContent = title
+        document.querySelector('.iq-radar-context h2').textContent = 'Explore documented IQ connections.'
+        document.querySelector('.iq-radar-context > p').textContent =
+          'Microsoft IQ capabilities connect to products and agents through distinct routes. Select a route to inspect availability, setup, caveats, and sources.'
+        document.querySelector('.iq-radar-guide').hidden = true
+        document.querySelector('.helper-description > p').style.display = 'none'
+        document.querySelector('.helper-description .loader-text').style.display = 'none'
+        document.querySelector('.input-sheet-form').hidden = true
+        document.querySelector('#radar').hidden = true
+        document.querySelector('#iq-radar-explorer').hidden = true
+        renderConnectivityInfographic(microsoftIqRadar)
       } else {
         plotRadarGraph('IQ Radar', microsoftIqRadar, 'Microsoft IQ', [])
       }
