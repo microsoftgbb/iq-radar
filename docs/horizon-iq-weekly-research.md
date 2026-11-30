@@ -2,6 +2,19 @@
 
 As of 2026-11-30. **Unreviewed model-generated research** based on search excerpts and MRC records, not verified source pages. MRC is the availability authority for matching feature scopes; review all evidence before publication or decisions. Missing entries do not imply absence.
 
+## Editorial decisions (2026-11-30)
+
+An agent performed this source review under explicit delegation from the repository maintainer; this is not human sign-off. [Research run 46515065242](https://github.com/microsoftgbb/iq-radar/actions/runs/46515065242) inspected 32 Azure and 81 Microsoft 365 records, plus 75 official Web IQ results. It produced 100 findings, two proposed radar changes, and six rejected items.
+
+Only the two proposed dataset changes were editorially reviewed. The discovery tables below remain unverified research leads, including historical announcements and conflicting source accounts; this review does not certify every row.
+
+| Feature | Proposed change | Editorial decision and evidence |
+| --- | --- | --- |
+| `work-iq-business-apps` | GA to Public Preview | Reject the downgrade based on the [October 23 preview announcement](https://www.microsoft.com/en-us/power-platform/blog/2026/10/23/dataverse-and-workiq-ppcc-2026/). The [November 18 GA announcement](https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/) and [Power Apps usage documentation](https://learn.microsoft.com/en-us/power-apps/user/use-business-apps-work-iq) confirm the supported GA experience. MRC roadmap item 571888 was independently retrieved and is **Launched**, last modified November 26. Preserve the separate Cowork/ERP public previews and the preview label still present in the [Copilot Studio workload documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq). |
+| `work-iq-retrieve` | Announced to Public Preview | Retain **Announced** under the radar's MRC precedence policy. MRC roadmap item 570673 was independently retrieved and remains **In development**, last modified October 13; its October preview and November GA dates are planned dates, not proof of rollout. Explicitly expose the conflicting [MCP retrieve documentation](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve), which says public preview. The [Foundry connection documentation](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/work-iq) separately distinguishes the GA standard MCP integration from the preview built-in A2A tool. |
+
+MRC records were checked through the [Microsoft Release Communications MCP service](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide), including the older Retrieve record outside this run's discovery window. No availability ring was changed. Both reviewed entries now carry clearer scope/caveats and additional primary sources, with `reviewed` and dataset `lastReviewed` set to `2026-11-30`. Other feature review dates are unchanged.
+
 ## Work IQ
 
 | Capability | Short description | Availability | Evidence and caveats |

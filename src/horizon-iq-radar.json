@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastReviewed": "2026-11-26",
+  "lastReviewed": "2026-11-30",
   "features": [
     {
       "id": "work-iq-copilot-studio",
@@ -23,15 +23,40 @@
       "id": "work-iq-business-apps",
       "name": "Business Applications in Work IQ",
       "iq": "Work IQ",
-      "ring": "Public Preview",
-      "summary": "Business Applications capability in Work IQ is available in public preview.",
-      "caveats": "Enable preview workload in Copilot Studio; permissions and tenant settings apply.",
-      "reviewed": null,
+      "ring": "Generally Available (GA)",
+      "summary": "Supported Dynamics 365 Sales, Customer Service, and Power Apps model-driven apps supply business data and app context through Work IQ.",
+      "caveats": "MRC item 571888 is Launched for model-driven apps; the November 18 announcement confirms Business Applications GA. Cowork and Dynamics 365 ERP access are public preview. Copilot Studio's workload page still labels Business apps preview, so verify the selected experience. Admin environment/app enablement and existing permissions apply.",
+      "reviewed": "2026-11-30",
       "sources": [
         {
-          "id": "web-aab55b385bebbd8b",
-          "title": "AI that understands your business: Dataverse and Work IQ at PPCC 2026 - Microsoft Power Platform Blog",
-          "url": "https://www.microsoft.com/en-us/power-platform/blog/2026/10/23/dataverse-and-workiq-ppcc-2026/"
+          "id": "work-iq-business-apps-use-doc",
+          "title": "Use Business Applications in Work IQ",
+          "url": "https://learn.microsoft.com/en-us/power-apps/user/use-business-apps-work-iq",
+          "updated": "2026-11-17"
+        },
+        {
+          "id": "work-iq-business-apps-overview-doc",
+          "title": "Business Applications in Work IQ",
+          "url": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/business-applications-work-iq",
+          "updated": "2026-11-17"
+        },
+        {
+          "id": "work-iq-business-apps-ga-announcement",
+          "title": "Business Applications in Work IQ is now generally available",
+          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/",
+          "published": "2026-11-18"
+        },
+        {
+          "id": "mrc-m365-571888",
+          "title": "MRC roadmap item 571888: Model-driven applications in Business Apps in Work IQ",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide",
+          "updated": "2026-11-26"
+        },
+        {
+          "id": "work-iq-copilot-studio-doc",
+          "title": "Work IQ in Microsoft Copilot Studio",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq",
+          "updated": "2026-11-12"
         }
       ]
     },
@@ -679,17 +704,29 @@
     },
     {
       "id": "work-iq-retrieve",
-      "name": "Work IQ retrieve tool",
+      "name": "Work IQ Retrieve",
       "iq": "Work IQ",
-      "ring": "Public Preview",
-      "summary": "The Work IQ retrieve tool is now in public preview, enabling agents to pull grounding content from Microsoft 365.",
-      "caveats": "Requires MCP endpoint, delegated Entra authentication, and user consent; application‑only auth not supported.",
-      "reviewed": null,
+      "ring": "Announced",
+      "summary": "Enable agents to retrieve relevant Microsoft 365 content and context through Work IQ.",
+      "caveats": "Status conflict: MRC item 570673 remains In development; its planned November 2026 GA date does not confirm a launch. Microsoft Learn documents the MCP retrieve tool as public preview, the standard MCP integration as GA, and the built-in A2A tool as preview. This blip retains the MRC roadmap status; check the specific route, tenant availability, delegated permissions, and billing.",
+      "reviewed": "2026-11-30",
       "sources": [
         {
-          "id": "web-9099d7b5c7e8337a",
-          "title": "Connect agents to Microsoft 365 with Work IQ (preview) - Microsoft Foundry | Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/work-iq"
+          "id": "work-iq-retrieve-roadmap",
+          "title": "Microsoft 365 roadmap item 570673",
+          "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=570673"
+        },
+        {
+          "id": "work-iq-retrieve-mcp-doc",
+          "title": "Use the retrieve tool in Work IQ MCP",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve",
+          "updated": "2026-11-20"
+        },
+        {
+          "id": "work-iq-foundry-connection-doc",
+          "title": "Connect agents to Microsoft 365 with Work IQ (preview)",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/work-iq",
+          "updated": "2026-11-24"
         }
       ]
     },
