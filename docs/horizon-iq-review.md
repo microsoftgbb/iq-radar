@@ -42,7 +42,9 @@ completion limit. On HTTP 429 it waits at least one minute for the deployment's
 rate window, honoring longer retry hints up to two minutes, and retries up to
 twice. An oversized individual record, a truncated response, or a failed batch
 stops the run before any review or checkpoint write. Logs show batch sizes, not
-request bodies or credentials. All citations and MRC checks still use the
+request bodies or credentials. A structurally invalid or unsupported model
+finding gets one correction attempt on the same evidence. If it still fails
+validation, no partial review or checkpoint is written. All citations and MRC checks still use the
 original discovery. Identical results across batches appear once; differing
 source accounts remain visible, and overlapping proposals are withheld in the
 report for human review rather than choosing an arbitrary update.

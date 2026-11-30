@@ -465,6 +465,29 @@ test('reviews a full backfill in bounded requests and preserves cross-batch alte
   assert.ok(!calls.some(({ url }) => url.endsWith('/contents/src/horizon-iq-radar.json')))
 })
 
+test('one bounded correction may repair a finding; an unsupported retry cannot write any GitHub state', async () => {
+  for (const corrected of [true, false]) {
+    let attempts = 0
+    const { calls, fetchImpl } = fakeFetch([], {
+      model: ({ body }) => {
+        const { validationFeedback } = JSON.parse(JSON.parse(body).messages[1].content)
+        if (++attempts === 2) assert.match(validationFeedback, /notes must contain/)
+        assert.ok(Buffer.byteLength(body) <= 40000)
+        const row = attempts === 1 ? { ...finding, notes: '' } : corrected ? finding : { ...finding, citations: [] }
+        return ok({ choices: [{ message: { content: JSON.stringify({ findings: [row], updates: [] }) } }] })
+      },
+    })
+    const review = run(env, fetchImpl, new Date('2026-11-30'), async () => evidence)
+    if (corrected) await review
+    else await assert.rejects(review, /one to three exact citations/)
+    assert.equal(attempts, 2)
+    assert.equal(
+      calls.some(({ url, request }) => url.startsWith('https://api.github.com') && request.method !== 'GET'),
+      corrected,
+    )
+  }
+})
+
 test('late batch failure or an oversized individual record cannot create a partial review or advance discovery', async () => {
   for (const oversized of [false, true]) {
     let attempts = 0
