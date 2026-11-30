@@ -697,7 +697,7 @@
       "ring": "Public Preview",
       "summary": "Work IQ retrieve tool is in public preview, not merely announced.",
       "caveats": "Requires tenant enablement, delegated authentication, and user consent; preview features may evolve.",
-      "reviewed": 2026-11-30,
+      "reviewed": "2026-11-30",
       "sources": [
         {
           "id": "web-9099d7b5c7e8337a",
