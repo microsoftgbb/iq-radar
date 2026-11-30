@@ -450,6 +450,8 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date(), disco
   const webKey = required(env, 'WEBIQ_API_KEY')
   const model = required(env, 'AZURE_OPENAI_DEPLOYMENT')
   const modelUrl = modelEndpoint(required(env, 'AZURE_OPENAI_ENDPOINT'))
+  // Exchange the short-lived Actions OIDC assertion before the MRC backfill.
+  const authHeaders = modelHeaders(env)
   const githubToken = required(env, 'GITHUB_TOKEN')
   const repository = required(env, 'GITHUB_REPOSITORY')
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) throw new Error('Invalid GITHUB_REPOSITORY.')
@@ -540,7 +542,6 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date(), disco
       ],
     })
   const batches = batchEvidence(evidence, requestBody)
-  const authHeaders = modelHeaders(env)
   const findings = []
   const updates = []
   for (const [index, batch] of batches.entries()) {
