@@ -27,7 +27,11 @@ ASSET_PATH=/iq-radar/ npm run build:prod
 npm test -- --runInBand
 ```
 
-GitHub Actions publishes the contents of `dist/` to GitHub Pages when changes are pushed to `main`. Both views share the site; the IQ Connectivity view uses the `?radar=connectivity` query parameter.
+The [Pages workflow](.github/workflows/pages.yml) runs the **Validate radar** check on every pull request targeting `main`: the complete unit suite and the production build. PR validation is read-only and cannot publish Pages. After a merge, the workflow repeats validation and publishes `dist/` from `main`. Both views share the site; the IQ Connectivity view uses the `?radar=connectivity` query parameter.
+
+On `microsoftgbb/iq-radar`, `main` requires an up-to-date branch, a passing **Validate radar** check from GitHub Actions, one approving review, and resolved review conversations. New commits dismiss stale approvals. These requirements apply to administrators too; direct pushes, force pushes, and branch deletion are blocked. The policy is configured in **Settings > Branches**, not by the workflow itself.
+
+For research PRs opened by GitHub Actions, select **Approve workflows to run** in the PR banner when GitHub requests it. This only authorizes CI to run; it does not approve the proposed content. Unreviewed Horizon entries (`"reviewed": null`) deliberately fail validation until a reviewer verifies the sources and dates or removes the unsupported proposals.
 
 ## Research and review
 

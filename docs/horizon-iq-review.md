@@ -97,11 +97,17 @@ dataset. Proposed additions and changes have `"reviewed": null`; a person must
 verify each original source, remove unsupported changes, set each accepted
 feature's `reviewed` date, update `lastReviewed`, and approve and merge the PR.
 The dataset validator and app reject entries still marked as unreviewed; the
-repository unit suite checks this too. Configure repository
-branch protection or rulesets to require human approval; this script does not
-configure or enforce repository policy and never merges a PR. A research-only
-PR does not change the radar dataset. Merging into `main` triggers the Pages
-workflow, which tests and publishes the site.
+required **Validate radar** PR check runs the unit suite and production build
+before publication. Unreviewed proposals are expected to fail this check, not
+be merged as-is. On `microsoftgbb/iq-radar`, branch protection requires an
+up-to-date passing check and one approving review, including for administrators.
+See the [merge policy](../README.md#build-and-publish) for the full requirements.
+When GitHub requests it, a maintainer must select **Approve workflows to run**
+on the bot-created PR before validation can start; that action is separate from
+source review and PR approval. This script never merges a PR or changes branch
+protection. A research-only PR does not change the radar dataset. Merging into
+`main` triggers validation again and then the Pages deployment; PR runs cannot
+publish.
 
 ## Configure the weekly job
 
