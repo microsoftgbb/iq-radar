@@ -29,13 +29,13 @@ npm test -- --runInBand
 
 The [Pages workflow](.github/workflows/pages.yml) runs the **Validate radar** check on every pull request targeting `main`: the complete unit suite and the production build. PR validation is read-only and cannot publish Pages. After a merge, the workflow repeats validation and publishes `dist/` from `main`. Both views share the site; the IQ Connectivity view uses the `?radar=connectivity` query parameter.
 
-On `microsoftgbb/iq-radar`, `main` requires an up-to-date branch, a passing **Validate radar** check from GitHub Actions, one approving review, and resolved review conversations. New commits dismiss stale approvals. These requirements apply to administrators too; direct pushes, force pushes, and branch deletion are blocked. The policy is configured in **Settings > Branches**, not by the workflow itself.
+On `microsoftgbb/iq-radar`, `main` requires an up-to-date branch, a passing **Validate radar** check from GitHub Actions, one approving review, and resolved review conversations. New commits dismiss stale approvals. The named `dcasati` account can bypass the pull-request review requirement; required checks and the other protections still apply. Use PRs for updates; force pushes and branch deletion remain blocked. The policy is configured in **Settings > Branches**, not by the workflow itself.
 
 For research PRs opened by GitHub Actions, select **Approve workflows to run** in the PR banner when GitHub requests it. This only authorizes CI to run; it does not approve the proposed content. Unreviewed Horizon entries (`"reviewed": null`) deliberately fail validation until a reviewer verifies the sources and dates or removes the unsupported proposals.
 
 ## Research and review
 
-The [research workflow](.github/workflows/research.yml) can propose monthly route updates and weekly Horizon updates as pull requests. Scheduled research is disabled until configured; every proposal requires human review. See the [IQ Radar guide](docs/web-iq-radar-updater.md) and [Horizon guide](docs/horizon-iq-review.md) for credentials, manual validation, scheduling, and review.
+The [research workflow](.github/workflows/research.yml) can propose monthly route updates and weekly Horizon updates as pull requests. Scheduled research is disabled until configured; every proposal requires editorial source review. A maintainer can explicitly delegate Horizon source review to an agent, with that provenance recorded in the PR. New manual Horizon dispatches create separate review branches, while scheduled runs remain one review per week. See the [IQ Radar guide](docs/web-iq-radar-updater.md) and [Horizon guide](docs/horizon-iq-review.md) for credentials, manual validation, scheduling, and review.
 
 ## Attribution and license
 
