@@ -195,6 +195,7 @@ test('uses matching MRC status as authority and accepts direct MRC evidence', ()
   assert.match(researchReport(data, [mrcFinding], '2026-11-26'), /MRC Microsoft 365 roadmap record 123/)
   assert.throws(() => researchReport(data, [{ ...mrcFinding, availability: 'GA' }], '2026-11-26'), /conflicts with MRC/)
   assert.throws(() => researchReport(data, [finding], '2026-11-26'), /conflicts with MRC/)
+  assert.throws(() => researchReport(data, [finding], '2026-11-26'), /Supported radar rings: Announced/)
   assert.throws(
     () =>
       researchReport(

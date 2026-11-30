@@ -115,6 +115,15 @@ function normalizedTitle(value) {
     .trim()
 }
 
+function supportedRings(record, today) {
+  return rings.filter((ring) => supportsMrcRing(record, ring, today))
+}
+
+function mrcConflict(record, today) {
+  const allowed = supportedRings(record, today).join(', ') || 'none'
+  return `conflicts with MRC record ${record.id}. Supported radar rings: ${allowed}. Announced means Coming Soon in findings. Use Unconfirmed if the scope is uncertain.`
+}
+
 function matchingMrcRecord(evidence, name) {
   const normalized = normalizedTitle(name)
   if (normalized.length < 3) return undefined
@@ -207,7 +216,7 @@ function researchReport(evidence, findings, today, { showVariants = false } = {}
           ? 'Announced'
           : finding.availability
       if (record && !supportsMrcRing(record, ring, today)) {
-        throw new Error(`Research finding ${finding.capability} conflicts with MRC record ${record.id}.`)
+        throw new Error(`Research finding ${finding.capability} ${mrcConflict(record, today)}`)
       }
     }
   }
@@ -340,7 +349,7 @@ function applyProposals(dataset, evidence, updates, today) {
     if (!isMrc) {
       const record = matchingMrcRecord(evidence, update.name)
       if (record && !supportsMrcRing(record, update.ring, today)) {
-        throw new Error(`Proposal ${update.id} conflicts with MRC record ${record.id}.`)
+        throw new Error(`Proposal ${update.id} ${mrcConflict(record, today)}`)
       }
     }
     const index = candidate.features.findIndex((feature) => feature.id === update.id)
@@ -577,7 +586,23 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date(), disco
             `For updates, propose only changes supported by exact evidence for the same feature and scope. Each update has exactly id, name, iq, ring, summary, caveats, citationUrl, quote, all strings. For MRC evidence, also include string fields mrcSource and mrcId and set citationUrl to ${mrcGuideUrl}; quote must be an exact excerpt from the record. For web evidence omit mrcSource and mrcId, use an official webResults URL, and quote an exact excerpt. Use the MRC record if it conflicts with a web source on the same feature and scope. Reuse an existing ID. Rings are Generally Available (GA), Public Preview, Preview, Private Preview, or Announced. Use Preview when the preview type is unspecified. Never infer GA from documentation, planned dates, or Frontier access. Announced includes MRC features in development. Omit uncertain updates, retain them as Unconfirmed findings, preserve scope and prerequisites, do not delete features, and use plain text without HTML.`,
           ].join('\n'),
         },
-        { role: 'user', content: JSON.stringify({ today, catalogue, evidence: batch, validationFeedback }) },
+        {
+          role: 'user',
+          content: JSON.stringify({
+            today,
+            catalogue,
+            evidence: batch,
+            // Hints use the same release rules as validation; planned rollout dates never decide the ring.
+            mrcSupportedRings: ['azure', 'm365'].flatMap((source) =>
+              batch[source].records.map((record) => ({
+                source,
+                id: record.id,
+                supportedRings: supportedRings(record, today),
+              })),
+            ),
+            validationFeedback,
+          }),
+        },
       ],
     })
   const batches = batchEvidence(evidence, requestBody)
