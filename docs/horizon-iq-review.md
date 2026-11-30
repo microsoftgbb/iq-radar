@@ -109,7 +109,7 @@ Before enabling scheduled runs:
    GitHub Actions OIDC trust and resource-scoped model-inference access. The
    workflow uses Azure CLI authentication, not a stored model key. The endpoint
    must be the Azure OpenAI or Foundry HTTPS resource origin, and the model must
-   support JSON-object chat completions. Local runs may instead provide
+   support strict JSON-schema chat completions. Local runs may instead provide
    `AZURE_OPENAI_API_KEY`, or use `AZURE_OPENAI_AUTH=azure-cli` with an existing
    Azure CLI login. MRC requires no authentication, but Microsoft API terms apply.
 2. Allow GitHub Actions to create pull requests in repository settings, and

@@ -434,6 +434,9 @@ test('reviews a full backfill in bounded requests and preserves cross-batch alte
     model: ({ body }) => {
       assert.ok(Buffer.byteLength(body) <= 40000)
       const request = JSON.parse(body)
+      const { strict, schema } = request.response_format.json_schema
+      assert.equal(strict, true)
+      assert.deepEqual(schema.required, ['findings', 'updates'])
       assert.equal(request.max_completion_tokens, 6144)
       const batch = JSON.parse(request.messages[1].content).evidence
       seen.push(...batch.webResults)

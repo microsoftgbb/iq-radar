@@ -9,6 +9,40 @@ const researchPath = 'docs/horizon-iq-weekly-research.md'
 const checkpointBranch = 'horizon-iq-review-checkpoint'
 const checkpointPath = '.horizon-iq-review-checkpoint.json'
 const mrcGuideUrl = 'https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide'
+const findingStatuses = ['GA', 'Public Preview', 'Private Preview', 'Preview', 'Coming Soon', 'Unconfirmed']
+const text = { type: 'string' }
+const object = (properties) => ({
+  type: 'object',
+  properties,
+  required: Object.keys(properties),
+  additionalProperties: false,
+})
+const array = (items) => ({ type: 'array', items })
+const iqField = { type: 'string', enum: quadrants }
+const mrcFields = { mrcSource: { type: 'string', enum: ['azure', 'm365'] }, mrcId: text }
+const updateFields = {
+  id: text,
+  name: text,
+  iq: iqField,
+  ring: { type: 'string', enum: rings },
+  summary: text,
+  caveats: text,
+  citationUrl: text,
+  quote: text,
+}
+const reviewSchema = object({
+  findings: array(
+    object({
+      iq: iqField,
+      capability: text,
+      description: text,
+      availability: { type: 'string', enum: findingStatuses },
+      notes: text,
+      citations: array({ anyOf: [object({ url: text, quote: text }), object({ ...mrcFields, quote: text })] }),
+    }),
+  ),
+  updates: array({ anyOf: [object(updateFields), object({ ...updateFields, ...mrcFields })] }),
+})
 const patterns = {
   'Generally Available (GA)': /\b(?:generally available|general availability|broadly available)\b/i,
   'Public Preview': /\bpublic preview\b/i,
@@ -121,7 +155,6 @@ function resolveCitation(evidence, citation) {
 function researchReport(evidence, findings, today, { showVariants = false } = {}) {
   if (!Array.isArray(findings) || !findings.length || findings.length > 150)
     throw new Error('Invalid research findings.')
-  const statuses = ['GA', 'Public Preview', 'Private Preview', 'Preview', 'Coming Soon', 'Unconfirmed']
   const seen = new Set()
   const variants = new Set()
   const citationsByFinding = new Map()
@@ -133,7 +166,7 @@ function researchReport(evidence, findings, today, { showVariants = false } = {}
       Array.isArray(finding) ||
       Object.keys(finding).sort().join(',') !== fields.sort().join(',') ||
       !quadrants.includes(finding.iq) ||
-      !statuses.includes(finding.availability) ||
+      !findingStatuses.includes(finding.availability) ||
       !['capability', 'description', 'notes'].every(
         (key) => typeof finding[key] === 'string' && finding[key].trim() && finding[key].length <= 1000,
       ) ||
@@ -526,7 +559,10 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date(), disco
     JSON.stringify({
       model,
       max_completion_tokens: 6144,
-      response_format: { type: 'json_object' },
+      response_format: {
+        type: 'json_schema',
+        json_schema: { name: 'horizon_review', strict: true, schema: reviewSchema },
+      },
       messages: [
         {
           role: 'system',
