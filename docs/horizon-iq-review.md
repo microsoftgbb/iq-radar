@@ -75,8 +75,11 @@ Do not treat an MRC planned month, Frontier access, or a related product's GA
 as the feature's current availability; do not infer a specific preview type from
 a generic preview.
 
-Each week's branch and PR are deterministic. Existing reviews are not
-overwritten, even if closed. A failure after branch creation may leave an orphan
+Scheduled reviews use a deterministic branch for each week. A manual Horizon
+workflow dispatch uses `horizon-iq-review/manual-<GITHUB_RUN_ID>`, so a new
+dispatch can research the same week again without replacing an earlier review.
+Retrying the same Actions run reuses its branch and skips an existing review.
+Existing reviews are not overwritten, even if closed. A failure after branch creation may leave an orphan
 branch; inspect it and any PR before resolving it manually. A checkpoint branch
 without a valid checkpoint is an error requiring manual investigation. The
 checkpoint is not a human-review date and does not publish feature changes.
@@ -93,14 +96,18 @@ pages and all quoted context; the model cannot browse beyond the evidence
 provided to it. The matrix is refreshed on each reviewed PR.
 
 Changes are proposed only on a review branch, never directly to the default
-dataset. Proposed additions and changes have `"reviewed": null`; a person must
+dataset. Proposed additions and changes have `"reviewed": null`; the reviewer must
 verify each original source, remove unsupported changes, set each accepted
-feature's `reviewed` date, update `lastReviewed`, and approve and merge the PR.
+feature's `reviewed` date, update `lastReviewed`, and merge the PR under the
+repository's approval policy. A maintainer can explicitly delegate this editorial
+work to an agent; identify that as agent review in the PR, not human sign-off.
+Discovery and model output alone never count as editorial review.
 The dataset validator and app reject entries still marked as unreviewed; the
 required **Validate radar** PR check runs the unit suite and production build
 before publication. Unreviewed proposals are expected to fail this check, not
 be merged as-is. On `microsoftgbb/iq-radar`, branch protection requires an
-up-to-date passing check and one approving review, including for administrators.
+up-to-date passing check and one approving review. The named `dcasati` account
+has a pull-request review bypass; required validation remains in force.
 See the [merge policy](../README.md#build-and-publish) for the full requirements.
 When GitHub requests it, a maintainer must select **Approve workflows to run**
 on the bot-created PR before validation can start; that action is separate from

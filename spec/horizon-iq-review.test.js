@@ -384,8 +384,10 @@ function fakeFetch(updates, options = {}) {
   const fetchImpl = async (url, request) => {
     calls.push({ url, request })
     if (url === 'https://api.github.com/repos/owner/repo') return ok({ default_branch: 'main' })
-    if (url.includes('/pulls?'))
-      return ok(options.existing ? [{ html_url: 'https://github.com/owner/repo/pull/1' }] : [])
+    if (url.includes('/pulls?')) {
+      const matchesHead = !options.existingHead || new URL(url).searchParams.get('head') === options.existingHead
+      return ok(options.existing && matchesHead ? [{ html_url: 'https://github.com/owner/repo/pull/1' }] : [])
+    }
     if (url.endsWith('/git/ref/heads/horizon-iq-review-checkpoint')) {
       return options.checkpoint ? ok({ object: { sha } }) : missing()
     }
@@ -611,7 +613,12 @@ test('resumes discovery with overlap and advances the checkpoint only after succ
 
 test('opens one weekly review PR and never writes to the default branch', async () => {
   const { calls, fetchImpl } = fakeFetch([modelProposal])
-  await run(env, fetchImpl, new Date('2026-11-26T09:00:00Z'), async () => evidence)
+  await run(
+    { ...env, GITHUB_EVENT_NAME: 'schedule', GITHUB_RUN_ID: '12345' },
+    fetchImpl,
+    new Date('2026-11-26T09:00:00Z'),
+    async () => evidence,
+  )
   const create = calls.find(
     (call) => call.url.endsWith('/git/refs') && JSON.parse(call.request.body).ref.includes('/horizon-iq-review/'),
   )
@@ -631,6 +638,70 @@ test('opens one weekly review PR and never writes to the default branch', async 
   )
   assert.equal(checkpoint.branch, 'horizon-iq-review-checkpoint')
   assert.match(JSON.parse(calls.find((call) => call.url.endsWith('/pulls')).request.body).body, /Human review required/)
+})
+
+test('opens a fresh manual review without overwriting an existing weekly review', async () => {
+  const { calls, fetchImpl } = fakeFetch([modelProposal], {
+    existing: true,
+    existingHead: 'owner:horizon-iq-review/2026-11-23',
+  })
+  await run(
+    { ...env, GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_RUN_ID: '12345' },
+    fetchImpl,
+    new Date('2026-11-26T09:00:00Z'),
+    async () => evidence,
+  )
+  const branch = 'horizon-iq-review/manual-12345'
+  const lookup = calls.find(({ url }) => url.includes('/pulls?'))
+  assert.equal(new URL(lookup.url).searchParams.get('head'), `owner:${branch}`)
+  const create = calls.find(
+    (call) => call.url.endsWith('/git/refs') && JSON.parse(call.request.body).ref.includes('/horizon-iq-review/'),
+  )
+  assert.deepEqual(JSON.parse(create.request.body), { ref: `refs/heads/${branch}`, sha })
+  const proposalWrite = JSON.parse(
+    calls.find(({ url }) => url.endsWith('/contents/src/horizon-iq-radar.json')).request.body,
+  )
+  assert.equal(proposalWrite.branch, branch)
+  assert.equal(JSON.parse(Buffer.from(proposalWrite.content, 'base64')).features.at(-1).reviewed, null)
+  const researchWrite = JSON.parse(
+    calls.find(({ url }) => url.endsWith('/contents/docs/horizon-iq-weekly-research.md')).request.body,
+  )
+  assert.equal(researchWrite.branch, branch)
+  assert.equal(JSON.parse(calls.find(({ url }) => url.endsWith('/pulls')).request.body).head, branch)
+})
+
+test('does not repeat discovery when the same manual run is retried in a later week', async () => {
+  const { calls, fetchImpl } = fakeFetch([], {
+    existing: true,
+    existingHead: 'owner:horizon-iq-review/manual-12345',
+  })
+  await run(
+    { ...env, GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_RUN_ID: '12345', GITHUB_RUN_ATTEMPT: '2' },
+    fetchImpl,
+    new Date('2026-12-03T09:00:00Z'),
+    async () => {
+      throw new Error('unexpected discovery')
+    },
+  )
+  assert.ok(calls.every(({ request }) => request.method === 'GET'))
+})
+
+test('rejects missing or invalid manual run IDs before making requests', async () => {
+  for (const id of [undefined, '', '0', '-1', '123/heads/main', 'abc', '1'.repeat(21)]) {
+    const { calls, fetchImpl } = fakeFetch([])
+    await assert.rejects(
+      run(
+        { ...env, GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_RUN_ID: id },
+        fetchImpl,
+        new Date('2026-11-26T09:00:00Z'),
+        async () => {
+          throw new Error('unexpected discovery')
+        },
+      ),
+      /GITHUB_RUN_ID/,
+    )
+    assert.equal(calls.length, 0)
+  }
 })
 
 test('refreshes an existing research report using its base SHA', async () => {

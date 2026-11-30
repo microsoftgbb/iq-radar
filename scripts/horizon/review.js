@@ -575,7 +575,9 @@ async function run(env = process.env, fetchImpl = fetch, now = new Date(), disco
   const monday = new Date(`${today}T00:00:00Z`)
   monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7))
   const week = monday.toISOString().slice(0, 10)
-  const branch = `horizon-iq-review/${week}`
+  const manualRunId = env.GITHUB_EVENT_NAME === 'workflow_dispatch' ? required(env, 'GITHUB_RUN_ID') : ''
+  if (manualRunId && !/^[1-9]\d{0,19}$/.test(manualRunId)) throw new Error('Invalid GITHUB_RUN_ID.')
+  const branch = `horizon-iq-review/${manualRunId ? `manual-${manualRunId}` : week}`
   const root = `https://api.github.com/repos/${repository}`
   const headers = {
     Accept: 'application/vnd.github+json',
