@@ -32,8 +32,6 @@ describe('Project-path static hosting', () => {
         throw new Error('Build spectrum frame is outside the project path')
       }
     })
-    cy.get('#connectivity-tab-routes').click()
-    cy.get('.connectivity-sector').should('have.length', 4)
     cy.contains('.iq-radar-context:not(.horizon-context) .iq-view-switcher a', 'Over The Horizon').click()
     cy.location('pathname').should('eq', pathname)
     cy.title().should('eq', 'Over The Horizon IQ Radar')

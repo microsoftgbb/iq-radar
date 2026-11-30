@@ -1,4 +1,4 @@
-const VIEWS = ['map', 'spectrum', 'routes']
+const VIEWS = ['map', 'spectrum']
 const DEFAULT_VIEW = VIEWS[0]
 const FRAME_VIEWS = { 'iq-map.html': 'map', 'effort-spectrum.html': 'spectrum' }
 const MIN_FRAME_HEIGHT = 480
@@ -113,7 +113,10 @@ function initConnectivityTabs() {
     })
   })
 
-  select(viewFromSearch(window.location.search), { updateUrl: false })
+  // Retired or unknown views (such as the former `routes` tab) open the map and are dropped from the URL.
+  const requestedView = new URLSearchParams(window.location.search).get('view')
+  const initialView = viewFromSearch(window.location.search)
+  select(initialView, { updateUrl: requestedView !== null && requestedView !== initialView })
   root.hidden = false
 }
 

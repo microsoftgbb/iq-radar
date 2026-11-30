@@ -3,9 +3,9 @@
 Explore two complementary views of the four Microsoft IQ capabilities: Work IQ, Web IQ, Fabric IQ, and Foundry IQ.
 
 - **Over The Horizon** is the landing view for capabilities and availability, with cited sources and review dates.
-- **IQ Connectivity** has three tabs: a **Connection map** of where each IQ connects, a **Build spectrum** comparing consume, configure, compose, and code approaches, and a searchable **Route reference** with availability, prerequisites, caveats, and sources for each documented route.
+- **IQ Connectivity** has two tabs: a **Connection map** of where each IQ connects and a **Build spectrum** comparing consume, configure, compose, and code approaches.
 
-The map and spectrum are self-contained pages in [`src/static/iq-connectivity/`](src/static/iq-connectivity/). Webpack emits them to `iq-connectivity/` and the tabs embed them in same-origin frames, so they work under the GitHub Pages project path. They are authored artifacts, not generated from the route dataset; update them separately when routes change. Open a tab directly with `?radar=connectivity&view=map|spectrum|routes`.
+The map and spectrum are self-contained pages in [`src/static/iq-connectivity/`](src/static/iq-connectivity/). Webpack emits them to `iq-connectivity/` and the tabs embed them in same-origin frames, so they work under the GitHub Pages project path. They are authored artifacts, not generated from the route dataset; update them separately when routes change. Open a tab directly with `?radar=connectivity&view=map|spectrum`; any other `view` value opens the map.
 
 The route and Horizon datasets are maintained in [`src/microsoft-iq-radar.json`](src/microsoft-iq-radar.json) and [`src/horizon-iq-radar.json`](src/horizon-iq-radar.json). Availability applies to each specific route or feature; the details explain its scope and caveats.
 

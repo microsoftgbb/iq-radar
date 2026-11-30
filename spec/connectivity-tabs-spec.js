@@ -7,11 +7,9 @@ function createPage(url = 'http://localhost/?radar=connectivity') {
       <div class="connectivity-tabs" role="tablist">
         <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true" data-view="map">Map</button>
         <button role="tab" id="t-spectrum" aria-controls="p-spectrum" aria-selected="false" tabindex="-1" data-view="spectrum">Spectrum</button>
-        <button role="tab" id="t-routes" aria-controls="p-routes" aria-selected="false" tabindex="-1" data-view="routes">Routes</button>
       </div>
       <div role="tabpanel" id="p-map"><iframe data-src="iq-connectivity/iq-map.html"></iframe></div>
       <div role="tabpanel" id="p-spectrum" hidden><iframe data-src="iq-connectivity/effort-spectrum.html"></iframe></div>
-      <div role="tabpanel" id="p-routes" hidden></div>
     </section>`
   initConnectivityTabs()
 }
@@ -48,13 +46,16 @@ describe('IQ Connectivity tabs', () => {
     expect(window.location.search).toBe('?radar=connectivity')
   })
 
-  it('opens the view named in the URL and ignores unknown views', () => {
-    createPage('http://localhost/?radar=connectivity&view=routes')
-    expect(selectedView()).toBe('routes')
+  it('opens the view named in the URL and sends retired or unknown views to the map', () => {
+    createPage('http://localhost/?radar=connectivity&view=spectrum')
+    expect(selectedView()).toBe('spectrum')
     expect(document.querySelector('#p-map iframe').hasAttribute('src')).toBe(false)
+    expect(window.location.search).toBe('?radar=connectivity&view=spectrum')
 
-    createPage('http://localhost/?radar=connectivity&view=unknown')
+    createPage('http://localhost/?radar=connectivity&view=routes#top')
     expect(selectedView()).toBe('map')
+    expect(window.location.search).toBe('?radar=connectivity')
+    expect(window.location.hash).toBe('#top')
   })
 
   it('supports arrow, Home, and End keys with wrapping', () => {
@@ -64,14 +65,14 @@ describe('IQ Connectivity tabs', () => {
     keydown('ArrowRight')
     expect(selectedView()).toBe('spectrum')
     expect(document.activeElement.id).toBe('t-spectrum')
-    keydown('End')
-    expect(selectedView()).toBe('routes')
     keydown('ArrowRight')
     expect(selectedView()).toBe('map')
     keydown('ArrowLeft')
-    expect(selectedView()).toBe('routes')
+    expect(selectedView()).toBe('spectrum')
     keydown('Home')
     expect(selectedView()).toBe('map')
+    keydown('End')
+    expect(selectedView()).toBe('spectrum')
   })
 
   it('switches tabs when a link inside a frame points at the other embedded page', () => {
