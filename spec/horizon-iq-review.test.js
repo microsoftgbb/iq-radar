@@ -29,6 +29,13 @@ const finding = {
   notes: 'Review access.',
   citations: [{ url: source, quote: 'Example feature is generally available.' }],
 }
+// The model cites numbered excerpts; e2 is the default web result's description after its name (e1).
+const modelProposal = { ...proposal, excerptId: 'e2' }
+delete modelProposal.citationUrl
+delete modelProposal.quote
+const modelFinding = { ...finding, citations: [{ excerptId: 'e2' }] }
+const excerptId = (view, text) =>
+  JSON.stringify(view).match(new RegExp(`\\[(e\\d+)\\] ${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))[1]
 const env = {
   WEBIQ_API_KEY: 'web-key',
   AZURE_OPENAI_API_KEY: 'model-key',
@@ -407,7 +414,7 @@ function fakeFetch(updates, options = {}) {
     if (url.includes('/openai/v1/') && options.model) return options.model(request)
     if (url.includes('/openai/v1/'))
       return ok({
-        choices: [{ message: { content: JSON.stringify({ updates, findings: options.findings || [finding] }) } }],
+        choices: [{ message: { content: JSON.stringify({ updates, findings: options.findings || [modelFinding] }) } }],
       })
     if (
       url.endsWith('/git/refs') ||
@@ -439,16 +446,19 @@ test('reviews a full backfill in bounded requests and preserves cross-batch alte
       assert.equal(strict, true)
       assert.deepEqual(schema.required, ['findings', 'updates'])
       assert.equal(request.max_completion_tokens, 6144)
-      const batch = JSON.parse(request.messages[1].content).evidence
-      seen.push(...batch.webResults)
-      const { url } = batch.webResults[0]
+      assert.deepEqual(Object.keys(schema.properties.findings.items.properties.citations.items.properties), [
+        'excerptId',
+      ])
+      const view = JSON.parse(request.messages[1].content).evidence
+      seen.push(...view.webResults.map(({ url }) => url))
+      const id = excerptId(view.webResults[0], proposal.quote)
       return ok({
         choices: [
           {
             message: {
               content: JSON.stringify({
-                findings: [{ ...finding, citations: [{ url, quote: proposal.quote }] }],
-                updates: [{ ...proposal, citationUrl: url }],
+                findings: [{ ...finding, citations: [{ excerptId: id }] }],
+                updates: [{ ...modelProposal, excerptId: id }],
               }),
             },
           },
@@ -457,7 +467,10 @@ test('reviews a full backfill in bounded requests and preserves cross-batch alte
     },
   })
   await run(env, fetchImpl, new Date('2026-11-30'), async () => data)
-  assert.deepEqual(seen, webResults)
+  assert.deepEqual(
+    seen,
+    webResults.map(({ url }) => url),
+  )
   const report = calls.find(({ url }) => url.endsWith('/contents/docs/horizon-iq-weekly-research.md'))
   const text = Buffer.from(JSON.parse(report.request.body).content, 'base64').toString()
   assert.match(text, /Compare source accounts/)
@@ -466,27 +479,74 @@ test('reviews a full backfill in bounded requests and preserves cross-batch alte
   assert.ok(!calls.some(({ url }) => url.endsWith('/contents/src/horizon-iq-radar.json')))
 })
 
-test('one bounded correction may repair a finding; an unsupported retry cannot write any GitHub state', async () => {
+test('one bounded correction may repair an unusable response; a second failure writes no GitHub state', async () => {
   for (const corrected of [true, false]) {
     let attempts = 0
     const { calls, fetchImpl } = fakeFetch([], {
       model: ({ body }) => {
         const { validationFeedback } = JSON.parse(JSON.parse(body).messages[1].content)
-        if (++attempts === 2) assert.match(validationFeedback, /notes must contain/)
+        if (++attempts === 2) assert.match(validationFeedback, /^Return valid JSON with findings/)
         assert.ok(Buffer.byteLength(body) <= 40000)
-        const row = attempts === 1 ? { ...finding, notes: '' } : corrected ? finding : { ...finding, citations: [] }
-        return ok({ choices: [{ message: { content: JSON.stringify({ findings: [row], updates: [] }) } }] })
+        const content =
+          attempts === 2 && corrected ? JSON.stringify({ findings: [modelFinding], updates: [] }) : 'not json'
+        return ok({ choices: [{ message: { content } }] })
       },
     })
     const review = run(env, fetchImpl, new Date('2026-11-30'), async () => evidence)
     if (corrected) await review
-    else await assert.rejects(review, /one to three exact citations/)
+    else await assert.rejects(review, /no usable response/)
     assert.equal(attempts, 2)
     assert.equal(
       calls.some(({ url, request }) => url.startsWith('https://api.github.com') && request.method !== 'GET'),
       corrected,
     )
   }
+})
+
+test('copies exact excerpts and reports unsupported model items without applying them', async () => {
+  const record = {
+    id: 570670,
+    title: 'Work IQ: Federated connectors',
+    description:
+      'Enable Work IQ to use federated connectors for governed access to additional enterprise data sources.',
+    releaseRings: ['General Availability', 'Preview'],
+    status: 'In development',
+    generalAvailabilityDate: '2026-11',
+    modified: '2026-11-06T23:04:41Z',
+  }
+  const data = { ...evidence, m365: { scanned: 1, records: [record] } }
+  const { calls, fetchImpl } = fakeFetch([], {
+    model: ({ body }) => {
+      const view = JSON.parse(JSON.parse(body).messages[1].content).evidence
+      assert.equal(view.m365.records[0].status, `[${excerptId(view, 'In development')}] In development`)
+      const ga = excerptId(view, 'General Availability')
+      const federated = { iq: 'Work IQ', description: 'Connectors.', notes: 'Planned.' }
+      const findings = [
+        { ...finding, citations: [{ excerptId: excerptId(view, proposal.quote) }] },
+        { ...federated, capability: 'Federated connectors', availability: 'GA', citations: [{ excerptId: ga }] },
+        { ...finding, capability: 'Ghost', citations: [{ excerptId: 'e999' }] },
+        { ...finding, capability: 'Uncited', citations: [] },
+      ]
+      const updates = [{ ...modelProposal, id: 'federated-connectors', name: 'Federated connectors', excerptId: ga }]
+      return ok({ choices: [{ message: { content: JSON.stringify({ findings, updates }) } }] })
+    },
+  })
+  await run(env, fetchImpl, new Date('2026-11-30'), async () => data)
+  const research = calls.find(({ url }) => url.endsWith('/contents/docs/horizon-iq-weekly-research.md'))
+  const text = Buffer.from(JSON.parse(research.request.body).content, 'base64').toString()
+  assert.match(text, /\| \[Example feature\]\(https:\/\/learn\.microsoft\.com\/en-us\/example\) /)
+  assert.match(text, /"Example feature is generally available\."/)
+  assert.match(text, /## Rejected model output/)
+  assert.match(text, /Supported radar rings: Announced/)
+  assert.match(text, /Unknown evidence excerpt ID e999/)
+  assert.match(text, /one to three exact citations/)
+  assert.match(text, /lacks supporting MRC evidence/)
+  assert.match(text, /## MRC records reviewed[\s\S]*570670/)
+  assert.ok(!calls.some(({ url }) => url.endsWith('/contents/src/horizon-iq-radar.json')))
+  const pull = JSON.parse(calls.find(({ url }) => url.endsWith('/pulls')).request.body)
+  assert.match(pull.body, /1 findings, 0 proposed radar changes, 0 withheld alternatives, 4 rejected items/)
+  assert.doesNotMatch(pull.body, /Federated connectors/)
+  assert.ok(calls.some(({ url }) => url.endsWith('/contents/.horizon-iq-review-checkpoint.json')))
 })
 
 test('late batch failure or an oversized individual record cannot create a partial review or advance discovery', async () => {
@@ -550,7 +610,7 @@ test('resumes discovery with overlap and advances the checkpoint only after succ
 })
 
 test('opens one weekly review PR and never writes to the default branch', async () => {
-  const { calls, fetchImpl } = fakeFetch([proposal])
+  const { calls, fetchImpl } = fakeFetch([modelProposal])
   await run(env, fetchImpl, new Date('2026-11-26T09:00:00Z'), async () => evidence)
   const create = calls.find(
     (call) => call.url.endsWith('/git/refs') && JSON.parse(call.request.body).ref.includes('/horizon-iq-review/'),
@@ -583,7 +643,7 @@ test('refreshes an existing research report using its base SHA', async () => {
 })
 
 test('does not overwrite an existing review or create a branch after failure', async () => {
-  const existing = fakeFetch([proposal], { existing: true })
+  const existing = fakeFetch([modelProposal], { existing: true })
   await run(env, existing.fetchImpl, new Date('2026-11-26'), async () => {
     throw new Error('unexpected discovery')
   })
@@ -591,7 +651,7 @@ test('does not overwrite an existing review or create a branch after failure', a
     existing.calls.some((call) => call.url.endsWith('/git/refs')),
     false,
   )
-  const changed = fakeFetch([proposal], { changed: true })
+  const changed = fakeFetch([modelProposal], { changed: true })
   await assert.rejects(
     run(env, changed.fetchImpl, new Date('2026-11-26'), async () => evidence),
     /Default branch changed/,
@@ -600,7 +660,7 @@ test('does not overwrite an existing review or create a branch after failure', a
     changed.calls.some((call) => call.url.endsWith('/git/refs')),
     false,
   )
-  const failed = fakeFetch([proposal])
+  const failed = fakeFetch([modelProposal])
   await assert.rejects(
     run(env, failed.fetchImpl, new Date('2026-11-26'), async () => {
       throw new Error('MRC unavailable')

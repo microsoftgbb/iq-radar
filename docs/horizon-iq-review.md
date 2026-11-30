@@ -42,22 +42,32 @@ completion limit. On HTTP 429 it waits at least one minute for the deployment's
 rate window, honoring longer retry hints up to two minutes, and retries up to
 twice. An oversized individual record, a truncated response, or a failed batch
 stops the run before any review or checkpoint write. Logs show batch sizes, not
-request bodies or credentials. A structurally invalid or unsupported model
-finding gets one correction attempt on the same evidence. If it still fails
-validation, no partial review or checkpoint is written. All citations and MRC checks still use the
-original discovery. Identical results across batches appear once; differing
-source accounts remain visible, and overlapping proposals are withheld in the
-report for human review rather than choosing an arbitrary update.
+request bodies or credentials. Each evidence sentence is tagged with a numbered
+excerpt ID (`[e1]`, `[e2]`, …); the model cites IDs and the job copies the exact
+excerpt text and its source, so quotations cannot be paraphrased. A response
+that is not usable JSON gets one correction attempt on the same evidence; a
+second unusable response fails the run without writing a review or checkpoint.
+Each finding and proposal is then validated individually. Items with unknown
+excerpts, missing citations, unsupported status wording, or a conflicting MRC
+status are not applied: they are listed under **Rejected model output** in the
+research file with the reason, and the remaining valid items still open a PR.
+Because the checkpoint advances after that PR, reviewers must read the rejected
+list; rejected evidence is not rescanned automatically. All citations and MRC
+checks still use the original discovery. Identical results across batches appear
+once; differing source accounts remain visible, and overlapping proposals, plus
+any beyond 30 per run, are withheld in the report for human review rather than
+choosing an arbitrary update.
 
 The model sees evidence as untrusted input and proposes additions or updates
-with exact quotations from an official Web IQ result or an MRC record.
+citing excerpts from an official Web IQ result or an MRC record.
 MRC citations identify the record (Azure update IDs may be slugs) and link to Microsoft's MRC access guide,
 not a fabricated record URL. Deterministic checks reject invalid schema,
 unapproved URLs, uncited or unsupported status wording, some contradictory MRC
 statuses, future dates, and duplicate IDs. They cannot reliably match features
 and scopes across sources and do **not** establish factual correctness,
-completeness, or freedom from prompt injection. MRC record IDs and statuses and
-model quotations are included in the PR; confirm the matching record and check
+completeness, or freedom from prompt injection. The PR body summarizes counts
+and accepted transitions; MRC record IDs and statuses and cited quotations are
+in the research file (**MRC records reviewed**); confirm the matching record and check
 the complete context, rollout, product, region, licensing and permissions
 before accepting. Where an applicable MRC record conflicts with a web source,
 use the MRC status.
