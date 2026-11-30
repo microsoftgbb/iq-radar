@@ -697,7 +697,7 @@
       "ring": "Public Preview",
       "summary": "Work IQ retrieve tool is in public preview, not merely announced.",
       "caveats": "Requires tenant enablement, delegated authentication, and user consent; preview features may evolve.",
-      "reviewed": null,
+      "reviewed": 2026-11-30,
       "sources": [
         {
           "id": "web-9099d7b5c7e8337a",
@@ -751,7 +751,7 @@
       "ring": "Public Preview",
       "summary": "Work IQ API is available in public preview, providing early programmatic access to Copilot intelligence.",
       "caveats": "Feature set may change before GA; throttling limits apply.",
-      "reviewed": null,
+      "reviewed": 2026-11-30,
       "sources": [
         {
           "id": "web-b2415ac4372824b8",
