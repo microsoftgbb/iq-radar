@@ -36,9 +36,16 @@ If pagination exceeds the bounded 1,000 records per source, or any required
 source, detail, model or GitHub request fails, the run fails without advancing
 the checkpoint. An outage longer than the bounded window needs a separately
 reviewed backfill; do not skip the gap by resetting the checkpoint.
-Model HTTP 429 responses are retried twice with bounded delays; persistent
-throttling still fails the run. The job reports model input size without
-logging evidence or credentials.
+The job reviews complete records in sequential batches, each at most 40,000
+UTF-8 bytes including the prompt and feature catalogue, with a 6,144-token
+completion limit. On HTTP 429 it waits at least one minute for the deployment's
+rate window, honoring longer retry hints up to two minutes, and retries up to
+twice. An oversized individual record, a truncated response, or a failed batch
+stops the run before any review or checkpoint write. Logs show batch sizes, not
+request bodies or credentials. All citations and MRC checks still use the
+original discovery. Identical results across batches appear once; differing
+source accounts remain visible, and overlapping proposals are withheld in the
+report for human review rather than choosing an arbitrary update.
 
 The model sees evidence as untrusted input and proposes additions or updates
 with exact quotations from an official Web IQ result or an MRC record.

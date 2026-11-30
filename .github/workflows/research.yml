@@ -72,7 +72,7 @@ jobs:
       github.event_name == 'workflow_dispatch' && (inputs.research == 'horizon' || inputs.research == 'both') ||
       github.event_name == 'schedule' && github.event.schedule == '0 9 * * 1' && vars.ENABLE_IQ_RESEARCH == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 65
     permissions:
       contents: write
       pull-requests: write

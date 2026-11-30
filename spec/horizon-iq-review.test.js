@@ -44,7 +44,7 @@ const missing = () => ({ ok: false, status: 404 })
 test('retries model throttling within a bounded limit and fails other errors immediately', async () => {
   const waits = []
   let calls = 0
-  const throttled = { ok: false, status: 429, headers: { get: () => '2' } }
+  const throttled = { ok: false, status: 429, headers: new Headers({ 'retry-after': '1' }) }
   const result = await requestModelJson(
     'https://example.openai.azure.com',
     {},
@@ -52,7 +52,19 @@ test('retries model throttling within a bounded limit and fails other errors imm
     async (ms) => waits.push(ms),
   )
   assert.deepEqual(result, { result: 'ok' })
-  assert.deepEqual(waits, [2000])
+  assert.deepEqual(waits, [60000])
+  await assert.rejects(
+    requestModelJson(
+      'https://example.openai.azure.com',
+      {},
+      async () => ({
+        ...throttled,
+        headers: new Headers({ 'retry-after-ms': '180000' }),
+      }),
+      async () => assert.fail('must not retry earlier than the service asks'),
+    ),
+    /retry budget/,
+  )
   calls = 0
   await assert.rejects(
     requestModelJson(
@@ -391,6 +403,7 @@ function fakeFetch(updates, options = {}) {
     if (url.includes('/contents/docs/horizon-iq-weekly-research.md?')) {
       return options.researchSha ? ok({ sha: options.researchSha }) : missing()
     }
+    if (url.includes('/openai/v1/') && options.model) return options.model(request)
     if (url.includes('/openai/v1/'))
       return ok({
         choices: [{ message: { content: JSON.stringify({ updates, findings: options.findings || [finding] }) } }],
@@ -407,6 +420,72 @@ function fakeFetch(updates, options = {}) {
   }
   return { calls, fetchImpl }
 }
+
+test('reviews a full backfill in bounded requests and preserves cross-batch alternatives for human review', async () => {
+  const webResults = Array.from({ length: 16 }, (_, i) => ({
+    ...evidence.webResults[0],
+    url: `${source}/${i}`,
+    excerpt: '洞'.repeat(5400),
+  }))
+  const data = { ...evidence, webResults }
+  assert.ok(Buffer.byteLength(JSON.stringify(data)) > 247933)
+  const seen = []
+  const { calls, fetchImpl } = fakeFetch([], {
+    model: ({ body }) => {
+      assert.ok(Buffer.byteLength(body) <= 40000)
+      const request = JSON.parse(body)
+      assert.equal(request.max_completion_tokens, 6144)
+      const batch = JSON.parse(request.messages[1].content).evidence
+      seen.push(...batch.webResults)
+      const { url } = batch.webResults[0]
+      return ok({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                findings: [{ ...finding, citations: [{ url, quote: proposal.quote }] }],
+                updates: [{ ...proposal, citationUrl: url }],
+              }),
+            },
+          },
+        ],
+      })
+    },
+  })
+  await run(env, fetchImpl, new Date('2026-11-30'), async () => data)
+  assert.deepEqual(seen, webResults)
+  const report = calls.find(({ url }) => url.endsWith('/contents/docs/horizon-iq-weekly-research.md'))
+  const text = Buffer.from(JSON.parse(report.request.body).content, 'base64').toString()
+  assert.match(text, /Compare source accounts/)
+  assert.match(text, /Withheld alternatives/)
+  assert.ok(webResults.every(({ url }) => text.includes(url)))
+  assert.ok(!calls.some(({ url }) => url.endsWith('/contents/src/horizon-iq-radar.json')))
+})
+
+test('late batch failure or an oversized individual record cannot create a partial review or advance discovery', async () => {
+  for (const oversized of [false, true]) {
+    let attempts = 0
+    const { calls, fetchImpl } = fakeFetch([], {
+      model: () => {
+        if (++attempts === 2) return { ok: false, status: 503 }
+        return ok({ choices: [{ message: { content: JSON.stringify({ findings: [], updates: [] }) } }] })
+      },
+    })
+    const data = {
+      ...evidence,
+      webResults: Array.from({ length: 2 }, () => ({
+        ...evidence.webResults[0],
+        excerpt: 'x'.repeat(oversized ? 41000 : 16000),
+      })),
+    }
+    await assert.rejects(
+      run(env, fetchImpl, new Date('2026-11-30'), async () => data),
+      oversized ? /one complete evidence record/i : /HTTP 503/,
+    )
+    assert.equal(attempts, oversized ? 0 : 2)
+    assert.ok(!calls.some(({ url, request }) => url.startsWith('https://api.github.com') && request.method !== 'GET'))
+  }
+})
 
 test('resumes discovery with overlap and advances the checkpoint only after success', async () => {
   const { calls, fetchImpl } = fakeFetch([], { checkpoint: '2026-11-20T09:00:00.000Z' })
