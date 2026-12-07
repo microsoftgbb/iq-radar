@@ -39,7 +39,7 @@
     "ring": "Configured",
     "quadrant": "Work IQ",
     "isNew": "FALSE",
-    "description": "<p><strong>Route:</strong> Configure Work IQ MCP as a tool for a Foundry agent.</p><p><strong>Status:</strong> Documented GA path.</p><p><strong>Prerequisites and caveats:</strong> Configure the MCP client and Microsoft Entra authentication; available data and actions depend on user permissions and tenant policy. This is an individual Work IQ-to-agent route, not a shared Microsoft IQ universal hub.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/\" target=\"_blank\" rel=\"noopener noreferrer\">Work IQ APIs and MCP</a></p>"
+    "description": "<p><strong>Route:</strong> Configure Work IQ Model Context Protocol (MCP) as a tool for a Foundry agent to access Microsoft 365 data.</p><p><strong>Status:</strong> Documented GA path</p><p><strong>Prerequisites and caveats:</strong> Work IQ APIs have reached general availability as of June 2026, confirming the MCP route is GA.</p><p><strong>Sources:</strong> <a href=\"https://www.microsoft.com/en-us/copilot/blog/2026/06/02/announcing-the-new-work-iq-apis/\">Microsoft source 1</a></p>"
   },
   {
     "name": "GitHub Copilot CLI Work IQ plugin",
@@ -67,7 +67,7 @@
     "ring": "Configured",
     "quadrant": "Work IQ",
     "isNew": "FALSE",
-    "description": "<p><strong>Route:</strong> Business Applications in Work IQ provides supported Dynamics 365 Sales, Customer Service, and Power Apps scenarios through Work IQ MCP and Copilot Studio.</p><p><strong>Status:</strong> Generally available for the supported applications and scenarios.</p><p><strong>Prerequisites and caveats:</strong> App/environment availability, Dataverse permissions, and administrator controls apply. Do not generalize this status to ERP or Cowork business-app integration.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/power-apps/user/use-business-apps-work-iq\" target=\"_blank\" rel=\"noopener noreferrer\">Use Business Applications in Work IQ</a></p>"
+    "description": "<p><strong>Route:</strong> Business Applications in Work IQ provides supported Dynamics 365 Sales, Customer Service, and Power Apps scenarios via Work IQ MCP and Copilot Studio.</p><p><strong>Status:</strong> Generally available</p><p><strong>Prerequisites and caveats:</strong> ERP scenarios remain in public preview; only the Sales, Customer Service and Power Apps capabilities are GA per the Business Applications GA announcement.</p><p><strong>Sources:</strong> <a href=\"https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/\">Microsoft source 1</a></p>"
   },
   {
     "name": "Dynamics 365 ERP business applications",
