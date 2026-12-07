@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastReviewed": "2026-11-30",
+  "lastReviewed": "2026-12-07",
   "features": [
     {
       "id": "work-iq-copilot-studio",
@@ -9,7 +9,7 @@
       "ring": "Preview",
       "summary": "Work IQ in Copilot Studio is in preview",
       "caveats": "Requires enabling preview and appropriate permissions.",
-      "reviewed": 2026-12-07,
+      "reviewed": "2026-12-07",
       "sources": [
         {
           "id": "web-5465f55e135683a4",
@@ -757,7 +757,7 @@
       "ring": "Generally Available (GA)",
       "summary": "Serverless deployment of Foundry IQ is now generally available.",
       "caveats": "Earlier announcements targeted GA for December 2026; current evidence confirms GA as of August 2026.",
-      "reviewed": 2026-12-07,
+      "reviewed": "2026-12-07",
       "sources": [
         {
           "id": "web-f396a06669426df1",
@@ -773,7 +773,7 @@
       "ring": "Announced",
       "summary": "Fabric data agents announced for future general availability.",
       "caveats": "Not yet generally available; availability pending.",
-      "reviewed": 2026-12-07,
+      "reviewed": "2026-12-07",
       "sources": [
         {
           "id": "web-0e87b7a4ca335ef8",
