@@ -6,16 +6,15 @@
       "id": "work-iq-copilot-studio",
       "name": "Work IQ in Copilot Studio",
       "iq": "Work IQ",
-      "ring": "Generally Available (GA)",
-      "summary": "Work IQ supplies workplace context and actions to agents using the Microsoft Copilot harness.",
-      "caveats": "Added by default to new Microsoft Copilot-harness agents. Workloads can be scoped; the Business apps workload is separately in preview. Copilot Credits and permissions apply.",
-      "reviewed": "2026-11-26",
+      "ring": "Preview",
+      "summary": "Evidence shows Work IQ in Copilot Studio is only in preview, not generally available.",
+      "caveats": "Requires enabling preview and appropriate permissions.",
+      "reviewed": null,
       "sources": [
         {
-          "id": "work-iq-copilot-studio-doc",
-          "title": "Work IQ in Microsoft Copilot Studio",
-          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq",
-          "updated": "2026-10-22"
+          "id": "web-5465f55e135683a4",
+          "title": "What's new in Copilot Studio, August 2026: GitHub Copilot harness | Microsoft Copilot Blog",
+          "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context/"
         }
       ]
     },
@@ -755,16 +754,31 @@
       "id": "foundry-iq-serverless-ga",
       "name": "Foundry IQ Serverless GA",
       "iq": "Foundry IQ",
-      "ring": "Announced",
-      "summary": "General availability of Foundry IQ Serverless is planned for December 2026.",
-      "caveats": "The announced GA milestone is future-dated; do not treat it as available now. This does not claim that every serverless experience is unavailable.",
-      "reviewed": "2026-11-26",
+      "ring": "Generally Available (GA)",
+      "summary": "Serverless deployment of Foundry IQ is now generally available.",
+      "caveats": "Earlier announcements targeted GA for December 2026; current evidence confirms GA as of August 2026.",
+      "reviewed": null,
       "sources": [
         {
-          "id": "foundry-iq-graphs-announcement",
-          "title": "Foundry IQ knowledge graphs and Serverless (announcement)",
-          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683",
-          "published": "2026-11-17"
+          "id": "web-f396a06669426df1",
+          "title": "What's New - Foundry IQ (Azure AI Search) | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/search/whats-new"
+        }
+      ]
+    },
+    {
+      "id": "fabric-data-agents-coming-soon",
+      "name": "Fabric data agents GA announcement",
+      "iq": "Fabric IQ",
+      "ring": "Announced",
+      "summary": "Fabric data agents announced for future general availability.",
+      "caveats": "Not yet generally available; availability pending.",
+      "reviewed": null,
+      "sources": [
+        {
+          "id": "web-0e87b7a4ca335ef8",
+          "title": "Introducing the new Microsoft IQ: Putting your organization's intelligence to work in every agent | Microsoft Azure Blog",
+          "url": "https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/"
         }
       ]
     }
