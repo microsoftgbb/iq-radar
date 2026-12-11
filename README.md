@@ -3,9 +3,9 @@
 Explore two complementary views of the four Microsoft IQ capabilities: Work IQ, Web IQ, Fabric IQ, and Foundry IQ.
 
 - **Over The Horizon** is the landing view for capabilities and availability, with cited sources and review dates.
-- **IQ Connectivity** has two tabs: a **Connection map** of where each IQ connects and a **Build spectrum** comparing consume, configure, compose, and code approaches.
+- **IQ Connectivity** has two views: a **Connection map** of where each IQ connects and a **Build spectrum** comparing consume, configure, compose, and code approaches.
 
-The map and spectrum are self-contained pages in [`src/static/iq-connectivity/`](src/static/iq-connectivity/). Webpack emits them to `iq-connectivity/` and the tabs embed them in same-origin frames, so they work under the GitHub Pages project path. They are authored artifacts, not generated from the route dataset; update them separately when routes change. Open a tab directly with `?radar=connectivity&view=map|spectrum`; any other `view` value opens the map.
+The map and spectrum are self-contained pages in [`src/static/iq-connectivity/`](src/static/iq-connectivity/). Webpack emits them to `iq-connectivity/` and the site embeds them in same-origin frames, so they work under the GitHub Pages project path. They are authored artifacts, not generated from the route dataset; update them separately when routes change. Open a view directly with `?radar=connectivity&view=map|spectrum`; any other `view` value opens the map.
 
 The route and Horizon datasets are maintained in [`src/microsoft-iq-radar.json`](src/microsoft-iq-radar.json) and [`src/horizon-iq-radar.json`](src/horizon-iq-radar.json). Availability applies to each specific route or feature; the details explain its scope and caveats.
 
@@ -19,6 +19,14 @@ npm run dev
 ```
 
 Open the address printed by webpack-dev-server for Over The Horizon. Use `?radar=connectivity` to view IQ Connectivity. The former IQ Radar remains available at `?radar=iq` for compatibility, but is no longer linked from the primary navigation.
+
+Horizon and both IQ Connectivity views use the visual language of the [Awesome Microsoft IQ collection](https://microsoftgbb.github.io/awesome-microsoft-iq/): navy/blue typography and rounded cards. One navigation area at the top links **Over The Horizon**, **Connection map**, and **Build spectrum**, with the current view indicated; repeated hero buttons and in-content page selectors are removed.
+
+Dark mode previews the [Nord palette](https://www.nordtheme.com/docs/colors-and-palettes): Polar Night surfaces, Snow Storm text, Frost links, and Aurora highlights; light mode keeps the collection palette. A single moon/sun control in the top header follows the operating system by default and remembers explicit choices across pages and embedded views. Embedded documents do not show their own theme controls or redundant page-navigation shortcuts. When opened standalone, the Connectivity documents retain a theme control at their own top. Each view includes the IQ Global Black Belt team curation credit and contact link; the legacy radar retains its existing presentation.
+
+Horizon adds a four-IQ context stack and a sourced **In the spotlight** section distinguishing the generally available Microsoft IQ platform from limited-access preview Business Plugins. The spotlight is editorial context outside the feature dataset and does not add radar blips or change availability rings. The four quadrant names are enlarged for readability. Running locally does not publish these changes.
+
+Over The Horizon is the visual reference for all three views. A compact introduction, a two-by-two IQ context grid, and the spotlight lead into the radar without repeated section labels. Shared title sizing, gutters, spacing, and card radii live in `collection.css`. Connectivity shows each document's own introduction once, aligned to the same content width without a nested iframe card; the standalone documents use the same presentation.
 
 ## Build and publish
 

@@ -58,7 +58,7 @@ module.exports = {
     rules: [
       {
         test: /\.js$/,
-        exclude: /node_modules/,
+        exclude: [/node_modules/, path.resolve(__dirname, 'src/static')],
         use: [
           {
             loader: 'babel-loader',
@@ -78,7 +78,7 @@ module.exports = {
         type: 'asset/resource',
       },
       {
-        test: /\.html$/,
+        test: /\.(html|css|js)$/,
         include: path.resolve(__dirname, 'src/static'),
         type: 'asset/resource',
         generator: { filename: 'iq-connectivity/[name][ext]' },

@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="images/iq-radar-favicon.svg" rel="icon" type="image/svg+xml" />
+    <link rel="stylesheet" href="iq-connectivity/collection.css" />
+    <script src="iq-connectivity/theme.js"></script>
     <link rel="preconnect" href="https://rsms.me/" />
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css" integrity="sha512-byor" crossorigin="anonymous" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +18,50 @@
       <div class="hero-banner__wrapper">
         <p class="hero-banner__eyebrow" hidden>Looking beyond the line of sight</p>
         <h1 class="hero-banner__title-text">Over The Horizon IQ Radar</h1>
+        <a class="horizon-collection-link" href="https://microsoftgbb.github.io/awesome-microsoft-iq/#top" hidden
+          >Awesome Microsoft IQ <span aria-hidden="true">&#8599;</span></a
+        >
+        <button
+          type="button"
+          class="mode-toggle iq-theme-toggle"
+          data-iq-theme
+          aria-label="Dark mode"
+          aria-pressed="false"
+          title="Switch to dark mode"
+        >
+          <svg
+            class="moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z" />
+          </svg>
+          <svg
+            class="sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"
+            />
+          </svg>
+        </button>
       </div>
+      <nav class="iq-page-nav" aria-label="Microsoft IQ pages" hidden>
+        <a href="?radar=horizon" data-page="horizon">Over The Horizon</a>
+        <a href="?radar=connectivity" data-view="map">Connection map</a>
+        <a href="?radar=connectivity&amp;view=spectrum" data-view="spectrum">Build spectrum</a>
+      </nav>
     </div>
     <main>
       <div id="pdf-cover-page">
@@ -43,10 +88,6 @@
           availability, requirements, and sources.
         </p>
         <p class="iq-radar-updated">Route data last updated <time datetime="2026-11-23">November 23, 2026</time></p>
-        <nav class="iq-view-switcher" aria-label="Microsoft IQ views">
-          <a href="?radar=connectivity" aria-current="page">IQ Connectivity</a>
-          <a href="?radar=horizon">Over The Horizon</a>
-        </nav>
         <details class="iq-radar-guide">
           <summary>How to read the sectors and rings</summary>
           <p>
@@ -115,118 +156,160 @@
       </section>
       <template id="horizon-context-template">
         <section class="iq-radar-context horizon-context" aria-labelledby="horizon-context-title" hidden>
-          <h2 id="horizon-context-title">See what is over the horizon.</h2>
-          <p>Explore capabilities across Work IQ, Web IQ, Fabric IQ, and Foundry IQ.</p>
-          <p class="iq-radar-updated">Features last reviewed <time class="horizon-reviewed"></time></p>
-          <nav class="iq-view-switcher" aria-label="Microsoft IQ views">
-            <a href="?radar=connectivity">IQ Connectivity</a>
-            <a href="?radar=horizon" aria-current="page">Over The Horizon</a>
-          </nav>
-          <details class="iq-radar-guide">
-            <summary>How to read the sectors and rings</summary>
-            <p>Each dot represents a specific feature in its stated scope, not the availability of its entire IQ.</p>
-            <dl class="iq-radar-rings">
-              <div class="iq-radar-rings__native">
-                <dt>Generally Available (GA)</dt>
-                <dd>Microsoft explicitly identifies the feature as generally available in the stated scope.</dd>
-              </div>
-              <div class="iq-radar-rings__configured">
-                <dt>Public Preview</dt>
-                <dd>An available public preview, subject to its documented limitations and access requirements.</dd>
-              </div>
-              <div class="iq-radar-rings__unspecified-preview">
-                <dt>Preview</dt>
-                <dd>
-                  Microsoft identifies the feature as preview but does not specify whether it is public or private.
-                </dd>
-              </div>
-              <div class="iq-radar-rings__preview">
-                <dt>Private Preview</dt>
-                <dd>An available private preview with restricted access.</dd>
-              </div>
-              <div class="iq-radar-rings__announced">
-                <dt>Announced</dt>
-                <dd>Announced for the future, not represented as available today.</dd>
-              </div>
-            </dl>
-            <p>
-              Preview without a specified type is not assumed to be public or private. Its ring position does not imply
-              a maturity ranking between public and private preview. Unverified states are not plotted. Check each
-              source for product, region, licensing and permission limits; absence is not proof that a feature does not
-              exist.
-            </p>
-          </details>
+          <div class="horizon-hero">
+            <div class="horizon-hero__copy">
+              <p class="horizon-kicker">Microsoft IQ &middot; The availability radar</p>
+              <h2 id="horizon-context-title">A clearer view of<br /><span>what comes next.</span></h2>
+              <p class="horizon-intro">
+                Explore the capabilities shaping enterprise intelligence. See what is available, what is emerging, and
+                the evidence behind every feature.
+              </p>
+              <p class="iq-radar-updated">
+                Curated by the IQ GBB team &middot; <span class="horizon-feature-count"></span> features &middot;
+                Reviewed
+                <time class="horizon-reviewed"></time>
+              </p>
+            </div>
+            <div class="horizon-stack" role="group" aria-label="Explore the four IQ capabilities">
+              <p class="horizon-eyebrow">Four IQs. One connected picture.</p>
+              <a class="horizon-iq-link horizon-iq-link--work" href="#iq=Work+IQ" data-iq="Work IQ">
+                <span class="horizon-iq-symbol" aria-hidden="true">W</span>
+                <span><strong>Work IQ</strong><small>People, collaboration, and workflows</small></span>
+              </a>
+              <a class="horizon-iq-link horizon-iq-link--fabric" href="#iq=Fabric+IQ" data-iq="Fabric IQ">
+                <span class="horizon-iq-symbol" aria-hidden="true">F</span>
+                <span><strong>Fabric IQ</strong><small>Data, meaning, and business relationships</small></span>
+              </a>
+              <a class="horizon-iq-link horizon-iq-link--foundry" href="#iq=Foundry+IQ" data-iq="Foundry IQ">
+                <span class="horizon-iq-symbol" aria-hidden="true">F</span>
+                <span><strong>Foundry IQ</strong><small>Trusted knowledge, grounded answers</small></span>
+              </a>
+              <a class="horizon-iq-link horizon-iq-link--web" href="#iq=Web+IQ" data-iq="Web IQ">
+                <span class="horizon-iq-symbol" aria-hidden="true">W</span>
+                <span><strong>Web IQ</strong><small>Fresh signals from the world outside</small></span>
+              </a>
+              <p class="horizon-stack__note">Different kinds of context. Feature-specific availability.</p>
+            </div>
+          </div>
+          <section class="horizon-spotlight" aria-labelledby="horizon-spotlight-title">
+            <h2 id="horizon-spotlight-title">In the spotlight</h2>
+            <div class="horizon-spotlight__grid">
+              <article class="horizon-spotlight__card">
+                <div class="horizon-spotlight__heading">
+                  <h3>Microsoft IQ</h3>
+                  <span class="horizon-status horizon-status--ga">Generally available</span>
+                </div>
+                <p>
+                  The enterprise context management platform bringing together Work IQ, Fabric IQ, Foundry IQ, Web IQ,
+                  and third-party connectors to help organizations curate and reuse their intelligence.
+                </p>
+                <div class="horizon-spotlight__links">
+                  <a href="https://www.microsoft.com/en-ca/ai/microsoft-iq"
+                    >Explore Microsoft IQ <span aria-hidden="true">&#8599;</span></a
+                  >
+                  <a
+                    href="https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/"
+                    >Read the announcement <span aria-hidden="true">&#8599;</span></a
+                  >
+                </div>
+              </article>
+              <article class="horizon-spotlight__card">
+                <div class="horizon-spotlight__heading">
+                  <h3>Business Plugins</h3>
+                  <span class="horizon-status horizon-status--preview">Preview &middot; Limited access</span>
+                </div>
+                <p>
+                  Curate business context, skills, and authoritative sources for reuse across supported agent
+                  experiences. Early access requires registration and is not guaranteed.
+                </p>
+                <div class="horizon-spotlight__links">
+                  <a href="https://go.microsoft.com/fwlink/?LinkId=2388524"
+                    >Request early access <span aria-hidden="true">&#8599;</span></a
+                  >
+                </div>
+              </article>
+            </div>
+          </section>
+          <div class="horizon-explore-heading">
+            <h2>Explore the radar</h2>
+            <details class="iq-radar-guide">
+              <summary>How to read the sectors and rings</summary>
+              <p>Each dot represents a specific feature in its stated scope, not the availability of its entire IQ.</p>
+              <dl class="iq-radar-rings">
+                <div class="iq-radar-rings__native">
+                  <dt>Generally Available (GA)</dt>
+                  <dd>Microsoft explicitly identifies the feature as generally available in the stated scope.</dd>
+                </div>
+                <div class="iq-radar-rings__configured">
+                  <dt>Public Preview</dt>
+                  <dd>An available public preview, subject to its documented limitations and access requirements.</dd>
+                </div>
+                <div class="iq-radar-rings__unspecified-preview">
+                  <dt>Preview</dt>
+                  <dd>
+                    Microsoft identifies the feature as preview but does not specify whether it is public or private.
+                  </dd>
+                </div>
+                <div class="iq-radar-rings__preview">
+                  <dt>Private Preview</dt>
+                  <dd>An available private preview with restricted access.</dd>
+                </div>
+                <div class="iq-radar-rings__announced">
+                  <dt>Announced</dt>
+                  <dd>Announced for the future, not represented as available today.</dd>
+                </div>
+              </dl>
+              <p>
+                Preview without a specified type is not assumed to be public or private. Its ring position does not
+                imply a maturity ranking between public and private preview. Unverified states are not plotted. Check
+                each source for product, region, licensing and permission limits; absence is not proof that a feature
+                does not exist.
+              </p>
+            </details>
+          </div>
         </section>
       </template>
-      <section
-        id="connectivity-infographic"
-        class="connectivity-infographic"
-        aria-labelledby="connectivity-title"
-        hidden
-      >
-        <div class="connectivity-infographic__intro">
-          <h2 id="connectivity-title">Microsoft IQ is the umbrella platform</h2>
-          <p>
-            Work IQ, Web IQ, Fabric IQ, and Foundry IQ are peer capabilities. These views describe specific, documented
-            connections and build effort—not a universal hub or a promise that every IQ connects to every product.
-          </p>
-        </div>
-        <div class="connectivity-tabs" role="tablist" aria-label="IQ Connectivity views">
-          <button
-            type="button"
-            role="tab"
-            id="connectivity-tab-map"
-            aria-controls="connectivity-panel-map"
-            aria-selected="true"
-            data-view="map"
-          >
-            Connection map
-          </button>
-          <button
-            type="button"
-            role="tab"
-            id="connectivity-tab-spectrum"
-            aria-controls="connectivity-panel-spectrum"
-            aria-selected="false"
-            tabindex="-1"
-            data-view="spectrum"
-          >
-            Build spectrum
-          </button>
-        </div>
+      <section id="connectivity-infographic" class="connectivity-infographic" aria-label="IQ Connectivity" hidden>
         <div
           class="connectivity-panel"
-          role="tabpanel"
+          role="region"
           id="connectivity-panel-map"
-          aria-labelledby="connectivity-tab-map"
+          aria-label="Connection map"
+          data-view="map"
         >
-          <p class="connectivity-panel__actions">
-            <a href="iq-connectivity/iq-map.html" target="_blank" rel="noopener">Open the connection map full page</a>
-          </p>
           <iframe
             class="connectivity-frame"
             title="IQ connection map: where each IQ connects"
-            data-src="iq-connectivity/iq-map.html?clawpilotTheme=light"
+            data-src="iq-connectivity/iq-map.html"
           ></iframe>
+          <p class="connectivity-panel__actions">
+            <a href="iq-connectivity/iq-map.html" target="_blank" rel="noopener">Open the connection map full page</a>
+          </p>
         </div>
         <div
           class="connectivity-panel"
-          role="tabpanel"
+          role="region"
           id="connectivity-panel-spectrum"
-          aria-labelledby="connectivity-tab-spectrum"
+          aria-label="Build spectrum"
+          data-view="spectrum"
           hidden
         >
+          <iframe
+            class="connectivity-frame"
+            title="IQ integration spectrum: build effort by approach"
+            data-src="iq-connectivity/effort-spectrum.html"
+          ></iframe>
           <p class="connectivity-panel__actions">
             <a href="iq-connectivity/effort-spectrum.html" target="_blank" rel="noopener"
               >Open the build spectrum full page</a
             >
           </p>
-          <iframe
-            class="connectivity-frame"
-            title="IQ integration spectrum: build effort by approach"
-            data-src="iq-connectivity/effort-spectrum.html?clawpilotTheme=light"
-          ></iframe>
         </div>
+        <p class="connectivity-context-note">
+          Work IQ, Web IQ, Fabric IQ, and Foundry IQ are peer capabilities within Microsoft IQ. These views describe
+          specific, documented connections and build effort—not a universal hub or a promise that every IQ connects to
+          every product.
+        </p>
       </section>
       <div id="error-container" class="error-container home-page"></div>
       <div class="input-sheet-form home-page">
@@ -281,7 +364,10 @@
           <a class="radar-link" id="generated-radar-link" href="./">IQ Radar</a>
         </div>
       </div>
-      <p class="iq-radar-footer-credit">Brought you by the IQ GBB team</p>
+      <p class="iq-radar-footer-credit">
+        Curated by the IQ Global Black Belt team at Microsoft - Contact
+        <a href="mailto:diego.casati@microsoft.com">Diego Casati</a>
+      </p>
     </footer>
     <div class="pdf-page-footer">
       <div class="footer-left">IQ Radar</div>

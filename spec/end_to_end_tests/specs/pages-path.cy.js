@@ -1,5 +1,5 @@
 describe('Project-path static hosting', () => {
-  it('loads assets and navigates between the two IQ views within the project path', () => {
+  it('loads assets and navigates between the three IQ pages within the project path', () => {
     const host = Cypress.env('host')
     const pathname = new URL(host).pathname
     cy.visit(host)
@@ -17,7 +17,7 @@ describe('Project-path static hosting', () => {
         throw new Error('Favicon is outside the project path')
       }
     })
-    cy.contains('.horizon-context .iq-view-switcher a', 'IQ Connectivity').click()
+    cy.get('.iq-page-nav a[data-view="map"]').click()
     cy.location('pathname').should('eq', pathname)
     cy.title().should('eq', 'IQ Connectivity')
     cy.get('#connectivity-panel-map iframe').then(($frame) => {
@@ -26,13 +26,13 @@ describe('Project-path static hosting', () => {
       }
     })
     cy.get('#connectivity-panel-map iframe').its('0.contentDocument.body').should('not.be.empty')
-    cy.get('#connectivity-tab-spectrum').click()
+    cy.get('.iq-page-nav a[data-view="spectrum"]').click()
     cy.get('#connectivity-panel-spectrum iframe').then(($frame) => {
       if (new URL($frame[0].src).pathname !== `${pathname}iq-connectivity/effort-spectrum.html`) {
         throw new Error('Build spectrum frame is outside the project path')
       }
     })
-    cy.contains('.iq-radar-context:not(.horizon-context) .iq-view-switcher a', 'Over The Horizon').click()
+    cy.get('.iq-page-nav a[data-page="horizon"]').click()
     cy.location('pathname').should('eq', pathname)
     cy.title().should('eq', 'Over The Horizon IQ Radar')
     cy.get('.horizon-ring-key li').should('have.length', 5)
@@ -41,10 +41,10 @@ describe('Project-path static hosting', () => {
     cy.get('#iq-route-title').should('have.text', 'Web IQ Commerce')
     cy.reload()
     cy.get('#iq-route-title').should('have.text', 'Web IQ Commerce')
-    cy.contains('.horizon-context .iq-view-switcher a', 'IQ Connectivity').click()
+    cy.get('.iq-page-nav a[data-view="map"]').click()
     cy.location('pathname').should('eq', pathname)
     cy.get('.hero-banner__title-text').should('have.text', 'IQ Connectivity')
-    cy.contains('.iq-radar-context:not(.horizon-context) .iq-view-switcher a', 'Over The Horizon').click()
+    cy.get('.iq-page-nav a[data-page="horizon"]').click()
     cy.location('pathname').should('eq', pathname)
     cy.title().should('eq', 'Over The Horizon IQ Radar')
   })

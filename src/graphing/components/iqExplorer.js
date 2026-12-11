@@ -74,6 +74,17 @@ function renderIqExplorer(quadrants, size) {
   announcement.setAttribute('role', 'status')
   radar.append(announcement)
 
+  document.querySelectorAll('.horizon-iq-link').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      window.dispatchEvent(new CustomEvent('iq-select-sector', { detail: { name: link.dataset.iq } }))
+      const explorer = document.querySelector('#iq-radar-explorer')
+      explorer.focus({ preventScroll: true })
+      explorer.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+    })
+  })
+
   const title = panel.querySelector('h2')
   const content = panel.querySelector('.iq-route-content')
   const close = panel.querySelector('.iq-route-close')
