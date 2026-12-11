@@ -37,6 +37,8 @@ For research PRs opened by GitHub Actions, select **Approve workflows to run** i
 
 The [research workflow](.github/workflows/research.yml) can propose monthly route updates and weekly Horizon updates as pull requests. Scheduled research is disabled until configured; every proposal requires editorial source review. A maintainer can explicitly delegate Horizon source review to an agent, with that provenance recorded in the PR. New manual Horizon dispatches create separate review branches, while scheduled runs remain one review per week. See the [IQ Radar guide](docs/web-iq-radar-updater.md) and [Horizon guide](docs/horizon-iq-review.md) for credentials, manual validation, scheduling, and review.
 
+For agent-assisted Horizon updates, use the repository's [Horizon update skill](.github/skills/horizon-iq-radar-update/SKILL.md).
+
 ## Attribution and license
 
 Based on [Build Your Own Radar](https://github.com/thoughtworks/build-your-own-radar), with Microsoft IQ Radar adaptations from [dcasati/build-your-own-radar](https://github.com/dcasati/build-your-own-radar). See [LICENSE.md](LICENSE.md) and [CONTRIBUTORS.md](CONTRIBUTORS.md).
