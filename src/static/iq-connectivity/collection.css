@@ -1,0 +1,205 @@
+:root {
+  --collection-paper: #fff;
+  --collection-surface: #fff;
+  --collection-ink: #0a2540;
+  --collection-muted: #455b73;
+  --collection-line: #e0e8f1;
+  --collection-blue: #4054e8;
+  --collection-soft: #f4f7fb;
+  --collection-headline: #68778e;
+  --collection-shadow: 0 16px 36px -24px #15344e66;
+  --collection-action: #0a2540;
+  --collection-content-width: 1240px;
+  --collection-gutter: 40px;
+  --collection-intro-space: 32px;
+  --collection-title-size: 2.5rem;
+  --collection-card-radius: 16px;
+  --collection-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  --collection-paper: #2e3440;
+  --collection-surface: #3b4252;
+  --collection-ink: #eceff4;
+  --collection-muted: #d8dee9;
+  --collection-line: #4c566a;
+  --collection-blue: color-mix(in srgb, #88c0d0 90%, #eceff4);
+  --collection-soft: #434c5e;
+  --collection-headline: #e5e9f0;
+  --collection-shadow: 0 16px 36px -24px #2e3440cc;
+  --collection-action: var(--collection-blue);
+}
+
+.iq-curation-credit {
+  margin: 32px 0 0;
+  padding: 24px 0;
+  text-align: center;
+  border-top: 1px solid var(--collection-line);
+  color: var(--collection-muted);
+  font:
+    12px/1.6 'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.iq-curation-credit a {
+  color: var(--collection-blue);
+  text-underline-offset: 4px;
+}
+
+html[data-embedded] :is(.iq-curation-credit, .mode-toggle, .spectrum-link, .top > .back) {
+  display: none;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--collection-line);
+  border-radius: 999px;
+  background: var(--collection-surface);
+  color: var(--collection-ink);
+  cursor: pointer;
+}
+
+.mode-toggle:hover {
+  border-color: var(--collection-blue);
+}
+
+.mode-toggle:focus-visible {
+  outline: 2px solid var(--collection-blue);
+  outline-offset: 3px;
+}
+
+.mode-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mode-toggle .sun,
+html[data-theme='dark'] .mode-toggle .moon {
+  display: none;
+}
+
+html[data-theme='dark'] .mode-toggle .sun {
+  display: block;
+}
+
+body.iq-connectivity-document {
+  background: var(--collection-paper);
+  color: var(--collection-ink);
+  font: 14px/1.6 var(--collection-font);
+}
+
+html:root,
+html[data-theme='dark'] {
+  --cp-bg: var(--collection-paper);
+  --cp-bg-elevated: var(--collection-soft);
+  --cp-surface: var(--collection-surface);
+  --cp-surface-soft: var(--collection-soft);
+  --cp-border: var(--collection-line);
+  --cp-border-strong: var(--collection-muted);
+  --cp-text: var(--collection-ink);
+  --cp-text-muted: var(--collection-muted);
+  --cp-text-soft: var(--collection-muted);
+  --cp-accent: var(--collection-blue);
+  --cp-accent-hover: var(--collection-blue);
+  --cp-accent-soft: color-mix(in srgb, var(--collection-blue) 8%, var(--collection-surface));
+  --cp-accent-fg: var(--collection-paper);
+  --cp-link: var(--collection-blue);
+  --cp-shadow: var(--collection-shadow);
+  --cp-highlight: color-mix(in srgb, var(--collection-blue) 12%, transparent);
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --cp-success: #a3be8c;
+  --cp-danger: color-mix(in srgb, #bf616a 50%, #eceff4);
+  --cp-warning: #ebcb8b;
+  --cp-route-setup: color-mix(in srgb, #d08770 60%, #eceff4);
+}
+
+.iq-connectivity-document .wrap {
+  max-width: calc(var(--collection-content-width) + 2 * var(--collection-gutter));
+  padding: var(--collection-intro-space) var(--collection-gutter);
+}
+
+html[data-embedded] .wrap {
+  max-width: none;
+  padding: 0;
+}
+
+html[data-embedded] :is(.top, .header-actions, [role='tablist'][aria-label='Guide view']) {
+  display: none;
+}
+
+.iq-connectivity-document h1 {
+  margin: 12px 0 16px;
+  color: var(--collection-ink);
+  font-size: var(--collection-title-size);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.iq-connectivity-document :is(.header, .hero) .eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.iq-connectivity-document :is(.sub, .intro) {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.iq-connectivity-document .header {
+  padding-bottom: 24px;
+}
+
+.iq-connectivity-document .hero {
+  padding: 0 0 24px;
+}
+
+.iq-connectivity-document :is(.card, .item, .spectrum, .hero-aside) {
+  border-radius: var(--collection-card-radius);
+}
+
+.iq-connectivity-document .hero-aside {
+  padding: 20px;
+  border: 1px solid var(--collection-line);
+  background: var(--collection-surface);
+}
+
+.iq-connectivity-document :is(.card, .spectrum) {
+  box-shadow: var(--collection-shadow);
+}
+
+.iq-connectivity-document :is(.mode-toggle, .spectrum-link, .back, .seg) {
+  border-radius: 999px;
+}
+
+.iq-connectivity-document :is(.seg button, .badge) {
+  border-radius: 999px;
+}
+
+.iq-connectivity-document .sources {
+  background: var(--collection-surface);
+}
+
+@media (max-width: 850px) {
+  :root {
+    --collection-gutter: 24px;
+    --collection-intro-space: 24px;
+  }
+}

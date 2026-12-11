@@ -282,8 +282,10 @@ const Factory = function () {
       document.body.classList.add('iq-radar-page')
       document.body.classList.toggle('horizon-radar-page', isHorizon)
       document.body.classList.toggle('connectivity-page', isConnectivity)
-      if (!isHorizon && !isConnectivity) {
-        document.querySelector('.iq-radar-context .iq-view-switcher').hidden = true
+      document.querySelector('.horizon-collection-link').hidden = !isHorizon && !isConnectivity
+      document.querySelector('.iq-page-nav').hidden = !isHorizon && !isConnectivity
+      if (isHorizon) {
+        document.querySelector('.iq-page-nav [data-page="horizon"]').setAttribute('aria-current', 'page')
       }
       if (isHorizon) {
         const context = document.querySelector('#horizon-context-template')
@@ -291,7 +293,8 @@ const Factory = function () {
         const key = document.querySelector('#horizon-ring-key-template')
         key.after(key.content.cloneNode(true))
       }
-      document.querySelector(isHorizon ? '.horizon-context' : '.iq-radar-context:not(.horizon-context)').hidden = false
+      document.querySelector(isHorizon ? '.horizon-context' : '.iq-radar-context:not(.horizon-context)').hidden =
+        isConnectivity
       document.querySelector('.helper-description > p').style.display = 'none'
       document.querySelector('.helper-description .loader-text').style.display = 'none'
       if (isHorizon) {
@@ -307,6 +310,7 @@ const Factory = function () {
         const reviewed = document.querySelector('.horizon-reviewed')
         reviewed.dateTime = horizonDataset.lastReviewed
         reviewed.textContent = horizonDataset.lastReviewed
+        document.querySelector('.horizon-feature-count').textContent = horizonDataset.features.length
         plotRadarGraph(title, horizonData.toBlips(horizonDataset), 'Microsoft IQ', [])
       } else if (isConnectivity) {
         const title = 'IQ Connectivity'
@@ -317,12 +321,8 @@ const Factory = function () {
         document.querySelector('.footer-left').textContent = title
         document.querySelector('.pdf-footer-title').textContent = title
         document.querySelector('#generated-radar-link').textContent = title
-        document.querySelector('.iq-radar-context h2').textContent = 'Explore documented IQ connections.'
-        document.querySelector('.iq-radar-context > p').textContent =
-          'Microsoft IQ capabilities connect to products and agents through distinct routes. Explore where each IQ connects on the connection map, or compare build effort on the spectrum.'
         document.querySelector('.iq-radar-guide').hidden = true
-        document.querySelector('.helper-description > p').style.display = 'none'
-        document.querySelector('.helper-description .loader-text').style.display = 'none'
+        document.querySelector('.helper-description').hidden = true
         document.querySelector('.input-sheet-form').hidden = true
         document.querySelector('#radar').hidden = true
         document.querySelector('#iq-radar-explorer').hidden = true

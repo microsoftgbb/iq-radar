@@ -36,10 +36,8 @@ function viewForLink(link, doc) {
 
 function initConnectivityTabs() {
   const root = document.querySelector('#connectivity-infographic')
-  const tabs = [...root.querySelectorAll('.connectivity-tabs [role="tab"]')]
-  const panels = new Map(
-    tabs.map((tab) => [tab.dataset.view, root.querySelector(`#${tab.getAttribute('aria-controls')}`)]),
-  )
+  const links = [...document.querySelectorAll('.iq-page-nav a')]
+  const panels = new Map([...root.querySelectorAll('.connectivity-panel')].map((panel) => [panel.dataset.view, panel]))
   const frames = new Map()
   panels.forEach((panel, view) => {
     const frame = panel.querySelector('iframe[data-src]')
@@ -85,33 +83,37 @@ function initConnectivityTabs() {
     }
   }
 
-  function select(view, { focus = false, updateUrl = true } = {}) {
-    tabs.forEach((tab) => {
-      const selected = tab.dataset.view === view
-      tab.setAttribute('aria-selected', String(selected))
-      tab.tabIndex = selected ? 0 : -1
-      panels.get(tab.dataset.view).hidden = !selected
-      if (selected && focus) tab.focus()
+  function select(view, { focus = false, updateUrl = true, pushHistory = false } = {}) {
+    panels.forEach((panel, panelView) => {
+      panel.hidden = panelView !== view
     })
+    links.forEach((link) => {
+      link.setAttribute('aria-current', link.dataset.view === view ? 'page' : 'false')
+    })
+    const selectedLink = links.find((link) => link.dataset.view === view)
+    if (focus) selectedLink.focus()
     loadFrame(view)
 
     if (updateUrl) {
       const url = new URL(window.location.href)
       if (view === DEFAULT_VIEW) url.searchParams.delete('view')
       else url.searchParams.set('view', view)
-      window.history.replaceState(window.history.state, '', url)
+      if (url.href !== window.location.href) {
+        window.history[pushHistory ? 'pushState' : 'replaceState'](window.history.state, '', url)
+      }
     }
   }
 
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(tab.dataset.view))
-    tab.addEventListener('keydown', (event) => {
-      const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }
-      if (!(event.key in moves)) return
-      event.preventDefault()
-      select(tabs[(moves[event.key] + tabs.length) % tabs.length].dataset.view, { focus: true })
+  links
+    .filter((link) => VIEWS.includes(link.dataset.view))
+    .forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        select(link.dataset.view, { pushHistory: true })
+      })
     })
-  })
+  window.addEventListener('popstate', () => select(viewFromSearch(window.location.search), { updateUrl: false }))
 
   // Retired or unknown views (such as the former `routes` tab) open the map and are dropped from the URL.
   const requestedView = new URLSearchParams(window.location.search).get('view')

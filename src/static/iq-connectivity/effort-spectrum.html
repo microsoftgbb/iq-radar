@@ -4,14 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IQ integration spectrum | IQ connections</title>
-  <script>
-    (() => {
-      const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
-      const theme =
-        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.setAttribute("data-theme", theme);
-    })();
-  </script>
+  <script src="theme.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -157,12 +150,13 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
+  <link rel="stylesheet" href="collection.css">
 </head>
-<body>
+<body class="iq-connectivity-document">
   <div class="wrap">
     <header class="top">
       <a class="back local-link" href="iq-map.html">← IQ connections guide</a>
-      <button type="button" class="mode-toggle" id="mode-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+      <button type="button" class="mode-toggle" data-iq-theme id="mode-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
       </button>
@@ -220,30 +214,7 @@
         </details>
       </div>
     </main>
+    <footer class="iq-curation-credit">Curated by the IQ Global Black Belt team at Microsoft - Contact <a href="mailto:diego.casati@microsoft.com">Diego Casati</a></footer>
   </div>
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const button = document.getElementById('mode-toggle');
-      const update = () => {
-        const dark = root.dataset.theme === 'dark';
-        button.setAttribute('aria-pressed', String(dark));
-        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-        document.querySelectorAll('.local-link').forEach(link => {
-          const target = new URL(link.getAttribute('href'), window.location.href);
-          target.searchParams.set('clawpilotTheme', root.dataset.theme);
-          link.href = target.href;
-        });
-      };
-      update();
-      button.addEventListener('click', () => {
-        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        const url = new URL(window.location.href);
-        url.searchParams.set('clawpilotTheme', root.dataset.theme);
-        history.replaceState(history.state, '', url);
-        update();
-      });
-    })();
-  </script>
 </body>
 </html>
