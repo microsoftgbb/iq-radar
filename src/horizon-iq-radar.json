@@ -24,7 +24,7 @@
       "iq": "Work IQ",
       "ring": "Generally Available (GA)",
       "summary": "Supported Dynamics 365 Sales, Customer Service, and Power Apps model-driven apps supply business data and app context through Work IQ.",
-      "caveats": "MRC item 571888 is Launched for model-driven apps; the November 18 announcement confirms Business Applications GA. Cowork and Dynamics 365 ERP access are public preview. Copilot Studio's workload page still labels Business apps preview, so verify the selected experience. Admin environment/app enablement and existing permissions apply.",
+      "caveats": "Cowork and Dynamics 365 ERP access are public preview. Copilot Studio's workload page still labels Business apps preview. Admin environment/app enablement and existing permissions apply.",
       "reviewed": "2026-11-30",
       "sources": [
         {
@@ -588,7 +588,7 @@
       "iq": "Foundry IQ",
       "ring": "Public Preview",
       "summary": "A specialized retrieval model plans searches for Foundry IQ.",
-      "caveats": "Public preview requires a supported region and plan. An MRC update separately names IQ Retriever Zero; the sources do not establish that the names refer to the same model.",
+      "caveats": "Public preview requires a supported region and plan.",
       "reviewed": "2026-11-26",
       "sources": [
         {
@@ -707,7 +707,7 @@
       "iq": "Work IQ",
       "ring": "Announced",
       "summary": "Enable agents to retrieve relevant Microsoft 365 content and context through Work IQ.",
-      "caveats": "Status conflict: MRC item 570673 remains In development; its planned November 2026 GA date does not confirm a launch. Microsoft Learn documents the MCP retrieve tool as public preview, the standard MCP integration as GA, and the built-in A2A tool as preview. This blip retains the MRC roadmap status; check the specific route, tenant availability, delegated permissions, and billing.",
+      "caveats": "In development; MCP retrieve tool as public preview, the standard MCP integration as GA, and the built-in A2A tool as preview.",
       "reviewed": "2026-11-30",
       "sources": [
         {
@@ -735,7 +735,7 @@
       "iq": "Foundry IQ",
       "ring": "Generally Available (GA)",
       "summary": "Register an MCP server as a read-only federated knowledge source for Foundry IQ.",
-      "caveats": "MRC Azure Update 563411 classifies this as GA. The setup documentation still labels it public preview; verify API and endpoint requirements.",
+      "caveats": "Verify API and endpoint requirements.",
       "reviewed": "2026-11-26",
       "sources": [
         {
