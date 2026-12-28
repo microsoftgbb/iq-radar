@@ -6,15 +6,15 @@
       "id": "work-iq-copilot-studio",
       "name": "Work IQ in Copilot Studio",
       "iq": "Work IQ",
-      "ring": "Preview",
-      "summary": "Work IQ in Copilot Studio is in preview",
-      "caveats": "Requires enabling preview and appropriate permissions.",
-      "reviewed": "2026-12-07",
+      "ring": "Generally Available (GA)",
+      "summary": "Business Applications in Work IQ, previously preview, is now generally available.",
+      "caveats": "Requires tenant enablement and appropriate permissions, but no longer limited to preview.",
+      "reviewed": null,
       "sources": [
         {
-          "id": "web-5465f55e135683a4",
-          "title": "What's new in Copilot Studio, August 2026: GitHub Copilot harness | Microsoft Copilot Blog",
-          "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context/"
+          "id": "web-519984ebe0ed8f4b",
+          "title": "Business Applications in Work IQ is now generally available",
+          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/"
         }
       ]
     },
@@ -165,16 +165,15 @@
       "id": "fabric-iq-packaged-plugins",
       "name": "Fabric IQ packaged plugins",
       "iq": "Fabric IQ",
-      "ring": "Announced",
-      "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude have been announced for a future preview.",
-      "caveats": "Coming soon, not currently represented as available. These packaged plugins are distinct from custom MCP connections and do not imply that all assistant queries use Fabric IQ.",
-      "reviewed": "2026-11-26",
+      "ring": "Public Preview",
+      "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude.",
+      "caveats": "Coming soon, not currently represented as available. These packaged plugins are distinct from custom MCP connections.",
+      "reviewed": null,
       "sources": [
         {
-          "id": "fabric-iq-ecosystem-announcement",
-          "title": "Bringing trusted Fabric IQ context to wherever people and agents work",
-          "url": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/bringing-trusted-fabric-iq-context-to-wherever-people-and-agents-work/5423049",
-          "published": "2026-11-17"
+          "id": "web-e80d9401441f1675",
+          "title": "Connect ChatGPT to Fabric IQ - Microsoft Fabric | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/openai-chatgpt"
         }
       ]
     },
