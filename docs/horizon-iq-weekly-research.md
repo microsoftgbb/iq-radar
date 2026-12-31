@@ -134,25 +134,24 @@ These model findings or proposals failed schema, citation or MRC-status validati
 ```json
 [
   {
-    "kind": "finding",
+    "id": "work-iq-copilot-studio",
+    "name": "Work IQ in Copilot Studio",
     "iq": "Work IQ",
-    "name": "Copilot Code (AI‑powered coding) grounded in Work IQ",
-    "status": "GA",
-    "reason": "Research finding Copilot Code (AI‑powered coding) grounded in Work IQ conflicts with MRC record 571887. Supported radar rings: none. Announced means Coming Soon in findings. Use Unconfirmed if the sco"
+    "ring": "Generally Available (GA)",
+    "summary": "Work IQ is generally available in Copilot Studio, matching the GA status of the underlying API.",
+    "caveats": "Requires tenant enablement and appropriate permissions.",
+    "citationUrl": "https://techcommunity.microsoft.com/blog/microsoft_365blog/whats-new-in-work-iq-at-ignite-2026-agents-that-get-work-done/4572219",
+    "quote": "Work IQ is generally available in Foundry and in Copilot Studio."
   },
   {
-    "kind": "update",
+    "id": "work-iq-copilot-studio",
+    "name": "Work IQ in Copilot Studio",
     "iq": "Work IQ",
-    "name": "Work IQ API endpoints GA",
-    "status": "Generally Available (GA)",
-    "reason": "Proposal work-iq-api-ga describes future or ambiguous availability."
-  },
-  {
-    "kind": "update",
-    "iq": "Foundry IQ",
-    "name": "Managed Foundry IQ resource preview",
-    "status": "Preview",
-    "reason": "Proposal managed-foundry-iq-preview lacks an exact supporting source quotation."
+    "ring": "Generally Available (GA)",
+    "summary": "Work IQ is generally available in Microsoft Copilot Studio and is added by default to every new agent using the Microsoft Copilot harness.",
+    "caveats": "Individual workloads may still be preview and require explicit enablement.",
+    "citationUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq",
+    "quote": "Work IQ is generally available in Microsoft Copilot Studio and is added by default to every new agent that uses the Microsoft Copilot harness."
   }
 ]
 ```
@@ -161,6 +160,34 @@ These model findings or proposals failed schema, citation or MRC-status validati
 
 ```json
 [
+  {
+    "source": "Microsoft 365 roadmap",
+    "id": 570651,
+    "title": "Work IQ: Real Time Transcripts",
+    "status": "In development",
+    "modified": "2026-12-09T00:12:07.650807Z"
+  },
+  {
+    "source": "Microsoft 365 roadmap",
+    "id": 570854,
+    "title": "Work IQ: ExpandedContextIQ",
+    "status": "Launched",
+    "modified": "2026-12-11T23:02:19.0892624Z"
+  },
+  {
+    "source": "Microsoft 365 roadmap",
+    "id": 570868,
+    "title": "Work IQ: REST endpoint tools ",
+    "status": "Launched",
+    "modified": "2026-12-11T23:02:19.0892624Z"
+  },
+  {
+    "source": "Microsoft 365 roadmap",
+    "id": 570869,
+    "title": "Work IQ: Dynamic skills",
+    "status": "In development",
+    "modified": "2026-12-11T23:02:19.0892624Z"
+  },
   {
     "source": "Microsoft 365 roadmap",
     "id": 571887,
