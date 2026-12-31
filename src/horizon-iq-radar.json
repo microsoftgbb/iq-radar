@@ -188,15 +188,16 @@
       "id": "fabric-iq-packaged-plugins",
       "name": "Fabric IQ packaged plugins",
       "iq": "Fabric IQ",
-      "ring": "Public Preview",
-      "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude.",
-      "caveats": "These packaged plugins are distinct from custom MCP connections.",
-      "reviewed": "2026-12-31",
+      "ring": "Announced",
+      "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude have been announced.",
+      "caveats": "Availability may differ between plugins. These packaged plugins are distinct from custom MCP connections and do not imply that all assistant queries use Fabric IQ.",
+      "reviewed": "2026-11-26",
       "sources": [
         {
-          "id": "web-e80d9401441f1675",
-          "title": "Connect ChatGPT to Fabric IQ - Microsoft Fabric | Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/openai-chatgpt"
+          "id": "fabric-iq-ecosystem-announcement",
+          "title": "Bringing trusted Fabric IQ context to wherever people and agents work",
+          "url": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/bringing-trusted-fabric-iq-context-to-wherever-people-and-agents-work/5423049",
+          "published": "2026-11-17"
         }
       ]
     },
