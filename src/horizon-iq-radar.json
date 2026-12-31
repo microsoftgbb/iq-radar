@@ -6,15 +6,15 @@
       "id": "work-iq-copilot-studio",
       "name": "Work IQ in Copilot Studio",
       "iq": "Work IQ",
-      "ring": "Generally Available (GA)",
-      "summary": "Business Applications in Work IQ, previously preview, is now generally available.",
-      "caveats": "Requires tenant enablement and appropriate permissions, but no longer limited to preview.",
-      "reviewed": "2026-12-31",
+      "ring": "Preview",
+      "summary": "Work IQ in Copilot Studio is in preview",
+      "caveats": "Requires enabling preview and appropriate permissions.",
+      "reviewed": "2026-12-07",
       "sources": [
         {
-          "id": "web-519984ebe0ed8f4b",
-          "title": "Business Applications in Work IQ is now generally available",
-          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/"
+          "id": "web-5465f55e135683a4",
+          "title": "What's new in Copilot Studio, August 2026: GitHub Copilot harness | Microsoft Copilot Blog",
+          "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context/"
         }
       ]
     },
