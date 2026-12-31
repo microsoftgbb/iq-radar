@@ -190,7 +190,7 @@
       "iq": "Fabric IQ",
       "ring": "Public Preview",
       "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude.",
-      "caveats": "Coming soon, not currently represented as available. These packaged plugins are distinct from custom MCP connections.",
+      "caveats": "These packaged plugins are distinct from custom MCP connections.",
       "reviewed": "2026-12-31",
       "sources": [
         {
