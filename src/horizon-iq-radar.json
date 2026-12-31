@@ -9,7 +9,7 @@
       "ring": "Generally Available (GA)",
       "summary": "Business Applications in Work IQ, previously preview, is now generally available.",
       "caveats": "Requires tenant enablement and appropriate permissions, but no longer limited to preview.",
-      "reviewed": null,
+      "reviewed": "2026-12-31",
       "sources": [
         {
           "id": "web-519984ebe0ed8f4b",
@@ -168,7 +168,7 @@
       "ring": "Public Preview",
       "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude.",
       "caveats": "Coming soon, not currently represented as available. These packaged plugins are distinct from custom MCP connections.",
-      "reviewed": null,
+      "reviewed": "2026-12-31",
       "sources": [
         {
           "id": "web-e80d9401441f1675",
