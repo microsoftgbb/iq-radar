@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastReviewed": "2026-12-07",
+  "lastReviewed": "2026-12-21",
   "features": [
     {
       "id": "work-iq-copilot-studio",
@@ -19,13 +19,62 @@
       ]
     },
     {
+      "id": "work-iq-expanded-context",
+      "name": "Expanded Context IQ",
+      "iq": "Work IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Context IQ lets users discover and select additional agents, skills, and content sources while composing prompts.",
+      "caveats": "Availability can depend on the user, agent, skill, and tenant configuration. Microsoft 365 roadmap record 570854 marks the feature Launched.",
+      "reviewed": "2026-12-21",
+      "sources": [
+        {
+          "id": "mrc-570854",
+          "title": "MRC Microsoft 365 record 570854: Work IQ: ExpandedContextIQ",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide"
+        }
+      ]
+    },
+    {
+      "id": "work-iq-rest-endpoint-tools",
+      "name": "REST endpoint tools",
+      "iq": "Work IQ",
+      "ring": "Generally Available (GA)",
+      "summary": "Governed Work IQ integrations let agents use supported REST endpoints as tools.",
+      "caveats": "Rollout started in November 2026. Authentication, tenant policy, permissions, supported endpoints, and usage billing apply.",
+      "reviewed": "2026-12-21",
+      "sources": [
+        {
+          "id": "mrc-570868",
+          "title": "MRC Microsoft 365 record 570868: Work IQ: REST endpoint tools",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide"
+        }
+      ]
+    },
+    {
+      "id": "work-iq-real-time-transcripts",
+      "name": "Real-time Transcripts",
+      "iq": "Work IQ",
+      "ring": "Public Preview",
+      "summary": "Agents and apps can receive Microsoft Teams meeting or call transcripts while the session is in progress.",
+      "caveats": "Public preview requires the WorkIQ Teams transcript access setting and delegated user access. The app must join the meeting or call, and schemas and payload fields can change.",
+      "reviewed": "2026-12-21",
+      "sources": [
+        {
+          "id": "work-iq-real-time-transcripts-doc",
+          "title": "Work IQ real-time transcripts developer guide",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts",
+          "updated": "2026-11-24"
+        }
+      ]
+    },
+    {
       "id": "work-iq-business-apps",
       "name": "Business Applications in Work IQ",
       "iq": "Work IQ",
       "ring": "Public Preview",
       "summary": "Business Applications capability is in public preview, exposing Dynamics 365 and Power Apps data to agents.",
       "caveats": "Enable the Business Apps setting; permissions and tenant policies apply.",
-      "reviewed": null,
+      "reviewed": "2026-12-21",
       "sources": [
         {
           "id": "web-aab55b385bebbd8b",
@@ -109,7 +158,7 @@
       "ring": "Announced",
       "summary": "Fabric data agents have been announced for future general availability rather than being GA.",
       "caveats": "Availability pending; preview may be offered to select customers.",
-      "reviewed": null,
+      "reviewed": "2026-12-21",
       "sources": [
         {
           "id": "web-0e87b7a4ca335ef8",
@@ -682,7 +731,7 @@
       "ring": "Generally Available (GA)",
       "summary": "The Retrieve feature is now generally available, providing a single call for grounded Microsoft 365 and federated connector data.",
       "caveats": "Subject to usage‑based billing and tenant policies.",
-      "reviewed": null,
+      "reviewed": "2026-12-21",
       "sources": [
         {
           "id": "web-0e87b7a4ca335ef8",

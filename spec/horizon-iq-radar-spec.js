@@ -21,7 +21,7 @@ describe('Over The Horizon IQ Radar data', () => {
     ]) {
       expect(dataset.features.find((feature) => feature.id === id).ring).toBe('Preview')
     }
-    expect(dataset.features.find((feature) => feature.id === 'work-iq-retrieve').ring).toBe('Announced')
+    expect(dataset.features.find((feature) => feature.id === 'work-iq-retrieve').ring).toBe('Generally Available (GA)')
     expect(dataset.features.find((feature) => feature.id === 'foundry-iq-mcp-knowledge-source').ring).toBe(
       'Generally Available (GA)',
     )

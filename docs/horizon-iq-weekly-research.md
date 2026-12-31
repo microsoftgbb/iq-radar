@@ -6,7 +6,9 @@ As of 2026-12-21. **Unreviewed model-generated research** based on search excerp
 
 | Capability | Short description | Availability | Evidence and caveats |
 | --- | --- | --- | --- |
-| [Real Time Transcripts](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) | Enable applications and agents to access Microsoft Teams meeting transcripts in real time for assistance and insights. | Coming Soon | MRC lists this feature as Announced, so it is not yet generally available despite preview dates. Expected GA in early 2027. [MRC Microsoft 365 roadmap record 570651 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "Work IQ: Real Time Transcripts"; [MRC Microsoft 365 roadmap record 570651 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "In development"; [MRC Microsoft 365 roadmap record 570651 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "General Availability" |
+| [Real-time Transcripts](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts) | Enable applications and agents to receive Microsoft Teams meeting or call transcripts while a session is in progress. | Public Preview | The developer guide identifies real-time transcripts as public preview. Teams administrator access must be enabled, the app acts for a participating signed-in user, and schemas and payload fields can change. [Work IQ real-time transcripts developer guide](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts) "Work IQ real-time transcripts are available in public preview." |
+| [Expanded Context IQ](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) | Expand Context IQ so users can discover and select additional agents, skills, and content sources while composing prompts. | GA | Microsoft 365 roadmap record 570854 is marked Launched. Availability still depends on the agents, skills, and content sources exposed to the user and tenant settings. [MRC Microsoft 365 roadmap record 570854 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "Work IQ: ExpandedContextIQ"; [MRC Microsoft 365 roadmap record 570854 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "Launched" |
+| [REST endpoint tools](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) | Enable agents to use supported REST endpoints as tools through governed Work IQ integrations. | GA | Microsoft 365 roadmap record 570868 is marked Launched, with rollout starting November 2026. Authentication, tenant policy, permissions, supported endpoints, and usage billing apply. [MRC Microsoft 365 roadmap record 570868 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "Work IQ: REST endpoint tools"; [MRC Microsoft 365 roadmap record 570868 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "Launched" |
 | [Dynamic skills](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) | Enable agents to select and use the most relevant skills dynamically for each request. | Coming Soon | MRC marks this feature as Announced, indicating it is still in development despite a GA date listed for January 2027. [MRC Microsoft 365 roadmap record 570869 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "Work IQ: Dynamic skills"; [MRC Microsoft 365 roadmap record 570869 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "In development"; [MRC Microsoft 365 roadmap record 570869 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "General Availability" |
 | [Work IQ API endpoints (general)](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/announcing-the-new-work-iq-apis/) | Provides a set of GA API endpoints (A2A, remote MCP, REST) for agents to access Microsoft 365 data and actions. | GA | Microsoft blog posts announce general availability on June 16 2026, with public preview previously available. [1](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/announcing-the-new-work-iq-apis/) "Announcing the new Work IQ APIs &#124; Microsoft Copilot Blog"; [2](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/announcing-the-new-work-iq-apis/) "Today we are announcing that the Work IQ APIs will be generally available on June 16, 2026."; [3](https://devblogs.microsoft.com/microsoft365dev/work-iq-production-ready-intelligence-for-every-agent/) "Work IQ: Production‑ready intelligence for every agent - Microsoft 365 Developer Blog" |
 | [Memory capabilities](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) | Adds a /memory/me/coreMemories path so authorized agents can access a user's memory profile, including custom instructions and saved memories. | Coming Soon | MRC records this as Announced; the M365 record shows preview in December 2026 and GA in January 2027. [MRC Microsoft 365 roadmap record 578869 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "Work IQ: Memory capabilities expand to agents"; [MRC Microsoft 365 roadmap record 578869 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "In development"; [MRC Microsoft 365 roadmap record 578869 (MRC access guide)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide) "General Availability" |
@@ -141,36 +143,6 @@ These proposals were not applied to the radar: they overlap other source account
     "caveats": "Individual workloads may still be preview and require explicit enablement.",
     "citationUrl": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq",
     "quote": "Work IQ is generally available in Microsoft Copilot Studio and is added by default to every new agent that uses the Microsoft Copilot harness."
-  }
-]
-```
-
-## Rejected model output
-
-These model findings or proposals failed schema, citation or MRC-status validation and were not used. Review their batches' sources if coverage matters.
-
-```json
-[
-  {
-    "kind": "finding",
-    "iq": "Work IQ",
-    "name": "Expanded Context IQ",
-    "status": "GA",
-    "reason": "Research finding Expanded Context IQ conflicts with MRC record 570854. Supported radar rings: none. Announced means Coming Soon in findings. Use Unconfirmed if the scope is uncertain."
-  },
-  {
-    "kind": "finding",
-    "iq": "Work IQ",
-    "name": "REST endpoint tools",
-    "status": "GA",
-    "reason": "Research finding REST endpoint tools conflicts with MRC record 570868. Supported radar rings: none. Announced means Coming Soon in findings. Use Unconfirmed if the scope is uncertain."
-  },
-  {
-    "kind": "finding",
-    "iq": "Work IQ",
-    "name": "Real‑time Transcripts",
-    "status": "Preview",
-    "reason": "Research finding Real‑time Transcripts conflicts with MRC record 570651. Supported radar rings: Announced. Announced means Coming Soon in findings. Use Unconfirmed if the scope is uncertain."
   }
 ]
 ```
