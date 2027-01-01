@@ -85,10 +85,10 @@
   },
   {
     "name": "Anthropic Work IQ plugin",
-    "ring": "Announced",
+    "ring": "Configured",
     "quadrant": "Work IQ",
     "isNew": "FALSE",
-    "description": "<p><strong>Route:</strong> An Anthropic Work IQ marketplace plugin has been announced.</p><p><strong>Status:</strong> Coming soon for this route-specific rollout; not represented as available here.</p><p><strong>Prerequisites and caveats:</strong> Microsoft's Azure Blog separately describes OpenAI and Anthropic Work IQ plugins as generally available. The sources don't reconcile whether they refer to the same Claude plugin surface or eligibility, so verify the exact marketplace listing before treating it as available.</p><p><strong>Sources:</strong> <a href=\"https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/\" target=\"_blank\" rel=\"noopener noreferrer\">Ignite 2026 Frontier announcement</a>; <a href=\"https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Azure Blog: Microsoft IQ</a></p>"
+    "description": "<p><strong>Route:</strong> Install and connect the Anthropic Work IQ plugin in a compatible AI assistant such as Claude, enabling grounded access to Microsoft 365 data.</p><p><strong>Status:</strong> Generally available</p><p><strong>Prerequisites and caveats:</strong> Availability may vary by region, tenant policy, and licensing; ensure appropriate Microsoft Entra consent and Microsoft 365 permissions are granted.</p><p><strong>Sources:</strong> <a href=\"https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/\">Microsoft source 1</a></p>"
   },
   {
     "name": "Microsoft Copilot web grounding",
@@ -235,7 +235,7 @@
     "ring": "Configured",
     "quadrant": "Foundry IQ",
     "isNew": "FALSE",
-    "description": "<p><strong>Route:</strong> Connect a Copilot Studio agent using the Microsoft Copilot harness to an existing Foundry IQ knowledge base.</p><p><strong>Status:</strong> Documented configured route.</p><p><strong>Prerequisites and caveats:</strong> Users need access to the knowledge base and a supported authentication connection; the connection does not provision Foundry IQ automatically.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/foundry-iq-connect\" target=\"_blank\" rel=\"noopener noreferrer\">Connect to Foundry IQ from Copilot Studio</a></p>"
+    "description": "<p><strong>Route:</strong> Connect a Copilot Studio agent to an existing Foundry IQ knowledge base using the Microsoft Copilot harness.</p><p><strong>Status:</strong> Generally available</p><p><strong>Prerequisites and caveats:</strong> Users need access to the knowledge base and appropriate authentication; connection does not provision the knowledge base automatically.</p><p><strong>Sources:</strong> <a href=\"https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-in-microsoft-copilot-studio-is-now-generally-available/4557687\">Microsoft source 1</a></p>"
   },
   {
     "name": "Foundry IQ REST agentic retrieval",
