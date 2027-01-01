@@ -189,8 +189,8 @@
       "name": "Fabric IQ packaged plugins",
       "iq": "Fabric IQ",
       "ring": "Announced",
-      "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude have been announced for a future preview.",
-      "caveats": "Coming soon, not currently represented as available. These packaged plugins are distinct from custom MCP connections and do not imply that all assistant queries use Fabric IQ.",
+      "summary": "Packaged Fabric IQ plugins for ChatGPT and Claude have been announced.",
+      "caveats": "Availability may differ between plugins. These packaged plugins are distinct from custom MCP connections and do not imply that all assistant queries use Fabric IQ.",
       "reviewed": "2026-11-26",
       "sources": [
         {
